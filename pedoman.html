@@ -34,29 +34,18 @@
 </nav>
 
 <header class="masthead">
-  <svg class="crown" viewBox="0 0 100 64" aria-hidden="true">
-    <defs>
-      <linearGradient id="goldG" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#f3d27c"/>
-        <stop offset=".55" stop-color="#d9a94a"/>
-        <stop offset="1" stop-color="#8a5c14"/>
-      </linearGradient>
-    </defs>
-    <path d="M10 52 L6 16 L30 34 L50 6 L70 34 L94 16 L90 52 Z" fill="url(#goldG)" stroke="#6e4710" stroke-width="3" stroke-linejoin="round"/>
-    <rect x="10" y="50" width="80" height="10" rx="5" fill="url(#goldG)" stroke="#6e4710" stroke-width="3"/>
-    <circle cx="50" cy="14" r="5" fill="#f3d27c" stroke="#6e4710" stroke-width="2.5"/>
-    <circle cx="6" cy="16" r="4" fill="#f3d27c" stroke="#6e4710" stroke-width="2.5"/>
-    <circle cx="94" cy="16" r="4" fill="#f3d27c" stroke="#6e4710" stroke-width="2.5"/>
-  </svg>
-  <h1>Life on Dungeon</h1>
-  <p class="edition">Buku Pedoman &amp; Peraturan &mdash; Edisi Meja</p>
-  <ul class="factline">
-    <li>2&ndash;4 pemain</li>
-    <li>Modal awal 100 Koin</li>
-    <li>24 kartu action &middot; 45 tantangan</li>
-    <li>Estimasi 30&ndash;45 menit</li>
-  </ul>
+  <img class="game-logo" src="images/Logo%20Life%20on%20Dungeon.png" alt="Logo Life on Dungeon">
+  <div class="hero-copy">
+    <p class="eyebrow">Buku Panduan Resmi</p>
+    <p class="edition">Pedoman &amp; Peraturan Meja</p>
+    <ul class="factline">
+      <li>2&ndash;4 pemain</li>
+      <li>Modal awal 100 Koin</li>
+      <li>24 kartu action &middot; 45 tantangan</li>
+      <li>30&ndash;45 menit</li>
+    </ul>
     <a class="back-link" href="index.html">&larr; Kembali ke permainan</a>
+  </div>
 
     <div class="search-wrap" role="search">
       <label class="search-label" for="ruleSearch">Cari di buku pedoman</label>
@@ -96,12 +85,15 @@
     <blockquote>Setiap petak adalah cerita. Setiap putaran spinner adalah takdir.</blockquote>
     <h3>Komponen di dalam kotak</h3>
     <ul class="komponen">
-      <li>Papan jalur ular-tangga bertema fantasy</li>
-      <li>Spinner 10 warna (angka 1&ndash;10)</li>
+      <li>Papan game</li>
       <li>4 pion karakter</li>
-      <li>24 Kartu Action &amp; 45 Kartu Tantangan</li>
-      <li>4 Kartu Spesial: Attack Basic, Attack Expert, Payday, Gacha</li>
-      <li>Kartu Wilayah (2 jenis rumah) &amp; koin emas</li>
+      <li>4 karakter mana</li>
+      <li>12 macam kartu Battle &times; 4</li>
+      <li>24 kartu Action</li>
+      <li>45 kartu Challenge</li>
+      <li>4 kartu Mana</li>
+      <li>2 jenis kartu Wilayah</li>
+      <li>Koin (50, 20, 10, 5, 2, 1)</li>
     </ul>
   </section>
 
@@ -112,7 +104,7 @@
       <h3>Peraturan umum</h3>
       <ol>
         <li>Dimainkan 2&ndash;4 pemain, masing-masing memakai 1 pion karakter.</li>
-        <li>Modal awal: 100 Koin dan 4 kartu Battle.</li>
+        <li>Modal awal: 100 Koin.</li>
         <li>Mulai dari petak START, bergerak searah jarum jam.</li>
         <li>Semua transaksi melewati Menteri Keuangan.</li>
       </ol>
@@ -153,41 +145,39 @@
         </figcaption>
       </figure>
 
-      <figure class="setup-item">
-        <div class="setup-media"><img src="images/kartu action1.webp" alt="Contoh kartu Action" loading="lazy"></div>
+      <figure class="setup-item setup-card">
+        <div class="setup-media"><img src="images/kartu action.png" alt="Kartu Action" loading="lazy"></div>
         <figcaption>
-          <span class="setup-name">Kartu Action</span>
+          <span class="setup-name"><img class="inline-icon" src="images/Petak_Lingkaran_9_Desain_Terpisah/09_tanda_seru_kuning.png" alt="" aria-hidden="true">Kartu Action</span>
           <span class="setup-desc">Ambil saat mendarat di petak tanda seru kuning.</span>
         </figcaption>
       </figure>
 
-      <figure class="setup-item">
-        <div class="setup-media">
-          <img src="images/kartu tantangan1.webp" alt="Contoh kartu Tantangan" loading="lazy">
-        </div>
+      <figure class="setup-item setup-card">
+        <div class="setup-media"><img src="images/kartu challenge.png" alt="Kartu Challenge" loading="lazy"></div>
         <figcaption>
-          <span class="setup-name">Kartu Challenge</span>
+          <span class="setup-name"><img class="inline-icon" src="images/Petak_Lingkaran_9_Desain_Terpisah/08_tanda_seru_abu.png" alt="" aria-hidden="true">Kartu Challenge</span>
           <span class="setup-desc">Ambil saat mendarat di petak tanda seru abu.</span>
         </figcaption>
       </figure>
 
-      <figure class="setup-item">
-        <div class="setup-media"><img src="images/kartu wilayah.webp" alt="Kartu Wilayah" loading="lazy"></div>
+      <figure class="setup-item setup-card">
+        <div class="setup-media"><img src="images/kartu wilayah.png" alt="Kartu Wilayah" loading="lazy"></div>
         <figcaption>
           <span class="setup-name"><img class="inline-icon" src="images/Petak_Lingkaran_9_Desain_Terpisah/05_kastil.png" alt="" aria-hidden="true">Kartu Wilayah</span>
           <span class="setup-desc">Menandai kepemilikan rumah, harga, dan nilai sewa.</span>
         </figcaption>
       </figure>
 
-      <figure class="setup-item">
-        <div class="setup-media"><img src="images/kartu_spesial.webp" alt="Kartu Battle dan kartu spesial" loading="lazy"></div>
+      <figure class="setup-item setup-card">
+        <div class="setup-media"><img src="images/kartu battle.png" alt="Kartu Battle" loading="lazy"></div>
         <figcaption>
           <span class="setup-name"><img class="inline-icon" src="images/Petak_Lingkaran_9_Desain_Terpisah/04_pedang.png" alt="" aria-hidden="true">Kartu Battle</span>
-          <span class="setup-desc">Dipakai saat battle: Attack Basic, Attack Expert, Payday, dan Gacha.</span>
+          <span class="setup-desc">Dipakai saat berada di petak Battle.</span>
         </figcaption>
       </figure>
 
-      <figure class="setup-item">
+      <figure class="setup-item setup-wide">
         <div class="setup-media"><img src="images/desain koin.webp" alt="Koin permainan" loading="lazy"></div>
         <figcaption>
           <span class="setup-name">Koin</span>
@@ -195,8 +185,8 @@
         </figcaption>
       </figure>
 
-      <figure class="setup-item">
-        <div class="setup-media"><img src="images/kartu mana.png" alt="Kartu Mana" loading="lazy"></div>
+      <figure class="setup-item setup-wide">
+        <div class="setup-media"><img src="images/kartu_mana_4_warna_png_full_hd.png" alt="Kartu Mana" loading="lazy"></div>
         <figcaption>
           <span class="setup-name">Kartu Mana</span>
           <span class="setup-desc">Mana pemain saat menerima serangan atau efek kartu tertentu.</span>
@@ -214,12 +204,20 @@
         <span class="setup-step-desc">Setiap pemain menerima modal awal 100 koin: 50, 20, 10, 10, 5, 2, 2, dan 1.</span>
       </li>
       <li>
-        <span class="setup-step-title"><img class="inline-icon" src="images/Petak_Lingkaran_9_Desain_Terpisah/04_pedang.png" alt="" aria-hidden="true">Ambil 4 kartu Battle</span>
-        <span class="setup-step-desc">Setiap pemain menerima 4 kartu Battle untuk digunakan saat bertarung.</span>
-      </li>
-      <li>
         <span class="setup-step-title">Ambil 1 kartu Mana dan karakter lingkaran</span>
         <span class="setup-step-desc">Setiap pemain menerima 1 kartu Mana dan 1 karakter lingkaran sebagai penanda.</span>
+      </li>
+      <li>
+        <span class="setup-step-title">Ambil kartu Battle</span>
+        <span class="setup-step-desc">Setiap pemain mendapatkan satu tumpukan kartu Battle yang nantinya dipakai saat battle.</span>
+      </li>
+      <li>
+        <span class="setup-step-title">Siapkan tumpukan kartu</span>
+        <span class="setup-step-desc">Letakkan tumpukan kartu Action, Challenge, dan Wilayah ke tempat kartu masing-masing.</span>
+      </li>
+      <li>
+        <span class="setup-step-title">Siapkan uang bank</span>
+        <span class="setup-step-desc">Letakkan uang bank di tempat kartu yang sudah disediakan.</span>
       </li>
     </ol>
   </section>
@@ -248,7 +246,7 @@
             <p class="tag">Serang</p>
           </div>
         </div>
-        <p>Pilih satu lawan, gunakan kartu Attack. Yang kalah mundur sesuai angka spin.</p>
+        <p>Pilih satu lawan, ambil 2 kartu dari tumpukan kartu Battle-mu, lalu jalankan.</p>
       </article>
 
       <article class="petak petak-purple">
@@ -300,7 +298,7 @@
   <section id="kartu">
     <h2>Kartu dalam permainan</h2>
 
-    <h3>Kartu Action (24 kartu)</h3>
+    <h3><img class="heading-icon" src="images/Petak_Lingkaran_9_Desain_Terpisah/09_tanda_seru_kuning.png" alt="" aria-hidden="true">Kartu Action (24 kartu)</h3>
     <p>Semua efek ini wajib dijalankan. Jika koinmu tidak cukup untuk membayar, kamu wajib menjual aset atau berhutang ke Menteri Keuangan.</p>
     <div class="table-wrap"><table>
       <thead>
@@ -334,15 +332,29 @@
       </tbody>
     </table></div>
 
-    <h3>Kartu Spesial (4 kartu)</h3>
-    <ul class="spesial">
-      <li><strong>Attack Basic</strong> &mdash; serangan standar yang mengurangi 1 Mana lawan di petak Battle.</li>
-      <li><strong>Attack Expert</strong> &mdash; serangan tingkat tinggi yang mengurangi 2&ndash;3 Mana lawan di petak Battle.</li>
-      <li><strong>Event Treasure (Payday)</strong> &mdash; putar spinner; warna plus angka menentukan hadiah Koin sesuai tabel Payday.</li>
-      <li><strong>Gacha &mdash; Roda Takdir</strong> &mdash; hasil spinner menentukan reward atau penalti acak.</li>
-    </ul>
+    <h3><img class="heading-icon" src="images/Petak_Lingkaran_9_Desain_Terpisah/04_pedang.png" alt="" aria-hidden="true">Kartu Battle (12 macam)</h3>
+    <p>Digunakan saat berada di petak Battle. Setiap pemain memiliki satu tumpukan kartu Battle.</p>
+    <div class="table-wrap"><table>
+      <thead>
+        <tr><th scope="col">Kartu</th><th scope="col">Efek</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Satu Belati Lempar</td><td>1 Serangan, mainkan 1 kartu lagi.</td></tr>
+        <tr><td>Dua Belati Lempar</td><td>2 Serangan.</td></tr>
+        <tr><td>Semua Belati Lempar</td><td>3 Serangan.</td></tr>
+        <tr><td>Penyamaran Cerdik</td><td>Membuatmu kebal dari segala serangan atau efek lawan hingga giliranmu berikutnya.</td></tr>
+        <tr><td>Aksi Licik</td><td>Mainkan 2 kartu lagi di giliran yang sama.</td></tr>
+        <tr><td>Copet</td><td>Ambil 1 kartu acak dari tangan lawan dan langsung mainkan kartu tersebut.</td></tr>
+        <tr><td>Serangan Diam-Diam!</td><td>2 Serangan, mainkan 1 kartu lagi.</td></tr>
+        <tr><td>Ramuan Curian</td><td>1 Pulih HP, ambil 1 kartu.</td></tr>
+        <tr><td>Pasukan Preman</td><td>2 Perisai (Pertahanan).</td></tr>
+        <tr><td>Ular Bersayap</td><td>1 Perisai, ambil 1 kartu.</td></tr>
+        <tr><td>Lebih Banyak Belati Lagi</td><td>1 Serangan, ambil 1 kartu, mainkan 1 kartu lagi.</td></tr>
+        <tr><td>Teman Kecilku</td><td>3 Perisai (Pertahanan).</td></tr>
+      </tbody>
+    </table></div>
 
-    <h3>45 Kartu Tantangan (7 kategori)</h3>
+    <h3><img class="heading-icon" src="images/Petak_Lingkaran_9_Desain_Terpisah/08_tanda_seru_abu.png" alt="" aria-hidden="true">45 Kartu Tantangan (7 kategori)</h3>
     <p>Ditarik saat pion mendarat di petak tanda seru abu.</p>
     <div class="table-wrap"><table>
       <thead>
@@ -388,7 +400,7 @@
       <ul>
         <li><strong>Kelola koin.</strong> Sisihkan modal untuk sewa mendadak; jangan habiskan seluruh koin dalam satu ronde pembelian.</li>
         <li><strong>Investasi wilayah.</strong> Pondok lebih murah, Batu Gothic sewanya lebih tinggi. Campur tipe rumah agar pendapatan stabil.</li>
-        <li><strong>Kartu adalah senjata.</strong> Simpan kartu Spesial untuk momen krusial &mdash; Attack Expert bisa membalik kekalahan menjadi kemenangan.</li>
+        <li><strong>Kartu adalah senjata.</strong> Simpan kartu Battle untuk momen krusial &mdash; serangan besar bisa membalik keadaan.</li>
       </ul>
     </article>
     <p class="closing">Selamat menjelajah, calon Raja Dungeon!</p>
@@ -419,19 +431,35 @@
     });
 
     function setFill(link) {
-      var max = scroller.clientWidth;
-      var left = scroller.offsetLeft + link.offsetLeft - scroller.scrollLeft;
-      var width = link.offsetWidth;
-      var visible = Math.max(left, scroller.offsetLeft);
-      var visibleEnd = Math.min(left + width, scroller.offsetLeft + max);
-      fill.style.left = Math.max(visible, scroller.offsetLeft) + 'px';
-      fill.style.width = Math.max(0, visibleEnd - visible) + 'px';
+      var navRect = nav.getBoundingClientRect();
+      var linkRect = link.getBoundingClientRect();
+      var scrollRect = scroller.getBoundingClientRect();
+      var border = nav.clientLeft;
+      var left = linkRect.left - navRect.left - border;
+      var right = linkRect.right - navRect.left - border;
+      var minLeft = scrollRect.left - navRect.left - border;
+      var maxRight = scrollRect.right - navRect.left - border;
+      var visibleLeft = Math.max(left, minLeft);
+      var visibleRight = Math.min(right, maxRight);
+      fill.style.left = visibleLeft + 'px';
+      fill.style.width = Math.max(0, visibleRight - visibleLeft) + 'px';
     }
 
     var smooth = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
     function centerLink(link) {
       var target = link.offsetLeft - (scroller.clientWidth - link.offsetWidth) / 2;
       scroller.scrollTo({ left: Math.max(0, target), behavior: smooth });
+    }
+
+    function setActiveById(id) {
+      var idx = -1;
+      for (var i = 0; i < sections.length; i++) {
+        if (sections[i] && sections[i].id === id) { idx = i; break; }
+      }
+      if (idx < 0 || links[idx].hidden) return;
+      links.forEach(function (a, i) { a.classList.toggle('active', i === idx); });
+      setFill(links[idx]);
+      centerLink(links[idx]);
     }
 
     function update() {
@@ -441,7 +469,7 @@
         fill.style.width = '0px';
         return;
       }
-      var pos = window.scrollY + 130;
+      var pos = window.scrollY + 120;
       var current = visibleSections[0];
       for (var i = 0; i < visibleSections.length; i++) {
         if (visibleSections[i].offsetTop <= pos) current = visibleSections[i];
@@ -453,6 +481,23 @@
         centerLink(links[idx]);
       }
     }
+
+    links.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var id = a.getAttribute('href').slice(1);
+        var target = document.getElementById(id);
+        if (!target) return;
+        e.preventDefault();
+        setActiveById(id);
+        var offset = 108;
+        if (window.__lenis) {
+          window.__lenis.scrollTo(target, { offset: -offset });
+        } else {
+          var top = target.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top: Math.max(0, top), behavior: smooth });
+        }
+      });
+    });
 
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
@@ -568,7 +613,9 @@
         var lenis = window.Lenis ? new Lenis({ duration: 1.05, smoothWheel: true }) : null;
         var ticker;
         if (lenis) {
+          window.__lenis = lenis;
           lenis.on('scroll', ScrollTrigger.update);
+          lenis.on('scroll', update);
           ticker = function (time) { lenis.raf(time * 1000); };
           gsap.ticker.add(ticker);
           gsap.ticker.lagSmoothing(0);
@@ -585,8 +632,10 @@
 
         return function () {
           if (lenis) {
+            lenis.off('scroll', update);
             gsap.ticker.remove(ticker);
             lenis.destroy();
+            if (window.__lenis === lenis) window.__lenis = null;
           }
         };
       });
