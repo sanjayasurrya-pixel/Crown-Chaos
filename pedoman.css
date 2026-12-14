@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   --cream: #f7f0dd;
   --cream-deep: #efe4c8;
   --card: #fbf6e9;
@@ -390,7 +390,7 @@ blockquote {
 }
 .petak-icon-treasure { background-image: url("images/Petak_Lingkaran_9_Desain_Terpisah/06_kantong%20koin.png"); }
 .petak-icon-battle { background-image: url("images/Petak_Lingkaran_9_Desain_Terpisah/04_pedang.png"); }
-.petak-icon-wilayah { background-image: url("images/Petak_Lingkaran_9_Desain_Terpisah/05_kastil.png"); }
+.petak-icon-zone { background-image: url("images/Petak_Lingkaran_9_Desain_Terpisah/05_kastil.png"); }
 .petak-icon-action { background-image: url("images/Petak_Lingkaran_9_Desain_Terpisah/09_tanda_seru_kuning.png"); }
 .petak-icon-challenge { background-image: url("images/Petak_Lingkaran_9_Desain_Terpisah/08_tanda_seru_abu.png"); }
 .petak-icon-spinner { background-image: url("images/Petak_Lingkaran_9_Desain_Terpisah/07_spinner.png"); }
@@ -663,3 +663,4 @@ tbody tr:nth-child(even) { background: rgba(217, 169, 74, .07); }
   html { scroll-behavior: auto; }
   .parallax { display: none; }
 }
+

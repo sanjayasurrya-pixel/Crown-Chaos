@@ -27,7 +27,7 @@
     <a href="#fungsi">Fungsi</a>
     <a href="#petak">Petak</a>
     <a href="#kartu">Kartu</a>
-    <a href="#wilayah">Wilayah</a>
+    <a href="#zone">Zone</a>
     <a href="#akhir">Menang</a>
   </div>
   <span class="floatnav-sep" aria-hidden="true"></span>
@@ -74,7 +74,7 @@
     <li><a href="#fungsi">Fungsi komponen</a></li>
     <li><a href="#petak">Jenis petak</a></li>
     <li><a href="#kartu">Kartu dalam permainan</a></li>
-    <li><a href="#wilayah">Wilayah &amp; sewa</a></li>
+    <li><a href="#zone">Zone &amp; sewa</a></li>
     <li><a href="#akhir">Menang &amp; saran bermain</a></li>
   </ol>
 </nav>
@@ -97,7 +97,7 @@
       <li>24 kartu Action</li>
       <li>45 kartu Challenge</li>
       <li>4 kartu Mana</li>
-      <li>2 jenis kartu Wilayah</li>
+      <li>2 jenis Kartu Zone</li>
       <li>Koin (50, 20, 10, 5, 2, 1)</li>
     </ul>
   </section>
@@ -119,7 +119,7 @@
       <h3>Peraturan spinner</h3>
       <ol>
         <li>Wajib diputar di awal giliran. Angka (1&ndash;10) = jumlah langkah pion.</li>
-        <li>Warna merah dan hitam menentukan harga beli/jual kartu dan wilayah.</li>
+        <li>Warna merah dan hitam menentukan harga beli/jual kartu dan Zone.</li>
         <li>Spinner juga dipakai untuk efek kartu Payday dan Gacha.</li>
         <li>Pemain yang kalah battle mundur sebanyak angka spin.</li>
       </ol>
@@ -150,19 +150,11 @@
         </figcaption>
       </figure>
 
-      <figure class="setup-item setup-map">
-        <div class="setup-media"><img src="images/manual%20book.png" alt="Manual book" loading="lazy"></div>
-        <figcaption>
-          <span class="setup-name">Manual Book</span>
-          <span class="setup-desc">Panduan aturan permainan untuk dibaca sebelum bermain.</span>
-        </figcaption>
-      </figure>
-
       <figure class="setup-item setup-wide">
         <div class="setup-media"><img src="images/pion.png" alt="Pion karakter" loading="lazy"></div>
         <figcaption>
           <span class="setup-name">Pion Karakter</span>
-          <span class="setup-desc">Letakkan pion karakter di area start papan permainan.</span>
+          <span class="setup-desc">Letakkan pion karakter di area slot pion yang ada di pojok kiri bawah papan.</span>
         </figcaption>
       </figure>
 
@@ -207,10 +199,10 @@
       </figure>
 
       <figure class="setup-item setup-card">
-        <div class="setup-media"><img src="images/kartu wilayah.png" alt="Kartu Wilayah" loading="lazy"></div>
+        <div class="setup-media"><img src="images/kartu wilayah.png" alt="Kartu Zone" loading="lazy"></div>
         <figcaption>
-          <span class="setup-name"><img class="inline-icon" src="images/Petak_Lingkaran_9_Desain_Terpisah/05_kastil.png" alt="" aria-hidden="true">Kartu Wilayah</span>
-          <span class="setup-desc">Letakkan Kartu Wilayah di slot kartu yang sudah disediakan.</span>
+          <span class="setup-name"><img class="inline-icon" src="images/Petak_Lingkaran_9_Desain_Terpisah/05_kastil.png" alt="" aria-hidden="true">Kartu Zone</span>
+          <span class="setup-desc">Letakkan Kartu Zone di slot kartu yang sudah disediakan.</span>
         </figcaption>
       </figure>
 
@@ -263,9 +255,9 @@
         <tr><td>Token Karakter</td><td>Identitas pemain untuk membedakan kepemilikan/karakter tiap pemain.</td></tr>
         <tr><td>Kartu Action</td><td>Kartu kejadian yang diambil saat mendarat di petak tanda seru abu; efeknya wajib dijalankan.</td></tr>
         <tr><td>Kartu Challenge</td><td>Kartu tantangan yang diambil saat mendarat di petak tanda seru kuning.</td></tr>
-        <tr><td>Kartu Wilayah</td><td>Menandai kepemilikan rumah serta informasi harga dan sewa.</td></tr>
+        <tr><td>Kartu Zone</td><td>Menandai kepemilikan rumah serta informasi harga dan sewa.</td></tr>
         <tr><td>Kartu Battle</td><td>Digunakan saat berada di petak Battle untuk menyerang/bertahan sesuai efek kartu.</td></tr>
-        <tr><td>Slot Kartu</td><td>Tempat menyusun tumpukan kartu Action, Challenge, dan Wilayah agar rapi.</td></tr>
+        <tr><td>Slot Kartu</td><td>Tempat menyusun tumpukan kartu Action, Challenge, dan Zone agar rapi.</td></tr>
         <tr><td>Slot Koin</td><td>Tempat menyimpan koin bank selama permainan.</td></tr>
         <tr><td>Koin</td><td>Mata uang utama untuk transaksi, membayar sewa, dan menyelesaikan efek kartu.</td></tr>
         <tr><td>Ambil 100 Koin</td><td>Modal awal tiap pemain sebesar 100 koin (50,20,10,10,5,2,2,1).</td></tr>
@@ -304,13 +296,13 @@
 
       <article class="petak petak-purple">
         <div class="petak-head">
-          <span class="petak-icon petak-icon-wilayah" aria-hidden="true"></span>
+          <span class="petak-icon petak-icon-zone" aria-hidden="true"></span>
           <div>
-            <h3>Wilayah</h3>
+            <h3>Zone</h3>
             <p class="tag">Beli / Sewa</p>
           </div>
         </div>
-        <p>Beli wilayah kosong atau bayar sewa saat berhenti di wilayah pemain lain.</p>
+        <p>Beli Zone kosong atau bayar sewa saat berhenti di Zone pemain lain.</p>
       </article>
 
       <article class="petak petak-card">
@@ -428,9 +420,9 @@
     <p class="contoh">Contoh kartu Eksplorasi: <strong>Kunci Kerangka</strong> (buka 1 pintu terkunci gratis), <strong>Mata Air Penyembuhan</strong> (pulihkan 2 Mana atau +2 Koin), <strong>Lorong Berduri</strong> (bayar 1 Koin atau mundur 1 petak), <strong>Sergapan Orc</strong> (battle mendadak, ATK 2), <strong>Gulungan Penyihir</strong> (+1 pada Attack berikutnya).</p>
   </section>
 
-  <section id="wilayah">
-    <h2><img class="heading-icon" src="images/Petak_Lingkaran_9_Desain_Terpisah/05_kastil.png" alt="" aria-hidden="true">Wilayah &amp; sewa</h2>
-    <p>Untuk membeli, kamu harus berhenti tepat di petak wilayah yang belum dimiliki, lalu memutar spinner: warna merah memakai harga merah, warna hitam memakai harga hitam. Tidak boleh membeli jika koin tidak cukup.</p>
+  <section id="zone">
+    <h2><img class="heading-icon" src="images/Petak_Lingkaran_9_Desain_Terpisah/05_kastil.png" alt="" aria-hidden="true">Zone &amp; sewa</h2>
+    <p>Untuk membeli, kamu harus berhenti tepat di petak Zone yang belum dimiliki, lalu memutar spinner: warna merah memakai harga merah, warna hitam memakai harga hitam. Tidak boleh membeli jika koin tidak cukup.</p>
     <div class="table-wrap"><table>
       <thead>
         <tr><th scope="col">Rumah</th><th scope="col">Harga beli (merah / hitam)</th><th scope="col">Harga jual (merah / hitam)</th><th scope="col">Sewa</th></tr>
@@ -452,7 +444,7 @@
       <h3>Saran dari sang Menteri</h3>
       <ul>
         <li><strong>Kelola koin.</strong> Sisihkan modal untuk sewa mendadak; jangan habiskan seluruh koin dalam satu ronde pembelian.</li>
-        <li><strong>Investasi wilayah.</strong> Pondok lebih murah, Batu Gothic sewanya lebih tinggi. Campur tipe rumah agar pendapatan stabil.</li>
+        <li><strong>Investasi Zone.</strong> Pondok lebih murah, Batu Gothic sewanya lebih tinggi. Campur tipe rumah agar pendapatan stabil.</li>
         <li><strong>Kartu adalah senjata.</strong> Simpan kartu Battle untuk momen krusial &mdash; serangan besar bisa membalik keadaan.</li>
       </ul>
     </article>
@@ -733,5 +725,10 @@
 
 </body>
 </html>
+
+
+
+
+
 
 
