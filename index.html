@@ -91,6 +91,7 @@
   (function () {
     var canvas = document.getElementById('logoParticles');
     var wrap = canvas && canvas.parentElement;
+    var logo = wrap ? wrap.querySelector('.game-logo') : null;
     if (!canvas || !wrap) return;
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce) { canvas.style.display = 'none'; return; }
@@ -130,6 +131,7 @@
 
     function build() {
       particles = [];
+      if (w < 40 || h < 40) return;
       var count = Math.max(18, Math.min(36, Math.floor(w / 14)));
       for (var i = 0; i < count; i++) {
         var p = spawn(true);
@@ -157,10 +159,24 @@
       raf = requestAnimationFrame(draw);
     }
 
-    resize();
-    build();
-    draw();
+    function init() {
+      resize();
+      build();
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(draw);
+    }
+
+    if (logo) {
+      if (logo.complete) init();
+      else logo.addEventListener('load', init, { once: true });
+    } else {
+      init();
+    }
+    window.addEventListener('load', init);
     window.addEventListener('resize', function () { resize(); build(); });
+    if (window.ResizeObserver) {
+      new ResizeObserver(function () { resize(); build(); }).observe(wrap);
+    }
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) { cancelAnimationFrame(raf); }
       else { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); }

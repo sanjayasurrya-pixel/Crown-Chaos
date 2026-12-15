@@ -34,6 +34,7 @@
   }
   function placeNumbers() {
     const radius = wheel.clientWidth * 0.42;
+    if (!radius) return;
     numEls.forEach((el, i) => {
       el.style.transform =
         `translate(-50%, -50%) rotate(${i * SEG_ANGLE + SEG_ANGLE / 2}deg) translateY(${-radius}px)`;
@@ -41,6 +42,9 @@
   }
   placeNumbers();
   addEventListener('resize', placeNumbers);
+  if (window.ResizeObserver) new ResizeObserver(placeNumbers).observe(wheel);
+  requestAnimationFrame(placeNumbers);
+  window.addEventListener('load', placeNumbers);
 
   let current = 0;
   let spinning = false;
