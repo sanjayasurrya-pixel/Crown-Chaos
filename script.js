@@ -52,75 +52,131 @@
 
   const tadaSfx = new Audio('audio/tada%20effect.mp3');
   tadaSfx.preload = 'auto';
+  tadaSfx.volume = 0.9;
+  tadaSfx.load();
 
-  function playSfx(audio, { loop = false, volume = 1, restart = true } = {}) {
+  function primeSfx(audio) {
     try {
-      audio.loop = loop;
-      audio.volume = volume;
-      if (restart) audio.currentTime = 0;
+      const prevVol = audio.volume;
+      audio.volume = 0;
       const p = audio.play();
-      if (p && typeof p.catch === 'function') p.catch(() => {});
+      if (p && typeof p.then === 'function') {
+        p.then(() => { audio.pause(); audio.currentTime = 0; audio.volume = prevVol; }).catch(() => { audio.volume = prevVol; });
+      } else {
+        audio.pause(); audio.currentTime = 0; audio.volume = prevVol;
+      }
     } catch {}
   }
 
-  function stopSfx(audio) {
+  function playSfx(audio, { volume = 1 } = {}) {
     try {
-      audio.pause();
+      audio.volume = volume;
       audio.currentTime = 0;
-    } catch {}
+      const p = audio.play();
+      if (p && typeof p.catch === 'function') p.catch(() => { playWinChime(); });
+    } catch { playWinChime(); }
   }
 
   let audioCtx = null;
+  let noiseBuffer = null;
   function ensureAudio() {
-    if (!audioCtx) {
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return null;
-      audioCtx = new Ctx();
-    }
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return null;
+    if (!audioCtx) audioCtx = new Ctx();
     if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+    if (!noiseBuffer) {
+      const len = Math.floor(audioCtx.sampleRate * 0.05);
+      noiseBuffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      const data = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    }
     return audioCtx;
   }
+  function unlockAudio() { ensureAudio(); }
+  document.addEventListener('pointerdown', unlockAudio, { passive: true });
+  document.addEventListener('touchstart', unlockAudio, { passive: true });
+  document.addEventListener('keydown', unlockAudio);
+  btn.addEventListener('pointerdown', unlockAudio, { passive: true });
 
   let lastTickTime = 0;
   function tick(intensity = 1) {
     const nowMs = performance.now();
-    const minGap = 45 + (1 - intensity) * 120;
+    const minGap = 22 + (1 - intensity) * 140;
     if (nowMs - lastTickTime < minGap) return;
     lastTickTime = nowMs;
 
     const ctx = ensureAudio();
     if (!ctx) return;
+    if (ctx.state === 'suspended') { ctx.resume().catch(() => {}); return; }
     const t = ctx.currentTime;
-    const dur = 0.028 + (1 - intensity) * 0.018;
-    const vol = 0.025 + intensity * 0.055;
+    const v = Math.max(0.12, Math.min(1, intensity));
 
-    const osc = ctx.createOscillator();
-    const osc2 = ctx.createOscillator();
-    const gain = ctx.createGain();
-    const filter = ctx.createBiquadFilter();
-    filter.type = 'bandpass';
-    filter.frequency.value = 700 + intensity * 1100;
-    filter.Q.value = 5.5;
+    const click = ctx.createBufferSource();
+    click.buffer = noiseBuffer;
+    const hp = ctx.createBiquadFilter();
+    hp.type = 'highpass';
+    hp.frequency.value = 800 + v * 2600;
+    const bp = ctx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.value = 1600 + v * 2600;
+    bp.Q.value = 0.9;
+    const ng = ctx.createGain();
+    const nVol = 0.12 + v * 0.28;
+    const nDur = 0.014 + (1 - v) * 0.012;
+    ng.gain.setValueAtTime(0.0001, t);
+    ng.gain.exponentialRampToValueAtTime(nVol, t + 0.001);
+    ng.gain.exponentialRampToValueAtTime(0.0001, t + nDur);
+    click.connect(hp).connect(bp).connect(ng).connect(ctx.destination);
+    click.start(t);
+    click.stop(t + 0.045);
 
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(420 + intensity * 520, t);
-    osc.frequency.exponentialRampToValueAtTime(160, t + dur);
+    const body = ctx.createOscillator();
+    body.type = 'triangle';
+    body.frequency.setValueAtTime(220 + v * 340, t);
+    body.frequency.exponentialRampToValueAtTime(75 + (1 - v) * 25, t + 0.055);
+    const bg = ctx.createGain();
+    const bVol = 0.06 + v * 0.12;
+    const bDur = 0.05 + (1 - v) * 0.035;
+    bg.gain.setValueAtTime(0.0001, t);
+    bg.gain.exponentialRampToValueAtTime(bVol, t + 0.002);
+    bg.gain.exponentialRampToValueAtTime(0.0001, t + bDur);
+    const lp = ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.value = 1200 + v * 1800;
+    body.connect(lp).connect(bg).connect(ctx.destination);
+    body.start(t);
+    body.stop(t + bDur + 0.01);
 
-    osc2.type = 'square';
-    osc2.frequency.setValueAtTime(1400 + intensity * 700, t);
-    osc2.frequency.exponentialRampToValueAtTime(260, t + dur * 0.55);
+    const thock = ctx.createOscillator();
+    thock.type = 'sine';
+    thock.frequency.setValueAtTime(120 + v * 60, t);
+    thock.frequency.exponentialRampToValueAtTime(55, t + 0.04);
+    const tg = ctx.createGain();
+    tg.gain.setValueAtTime(0.0001, t);
+    tg.gain.exponentialRampToValueAtTime(0.03 + v * 0.04, t + 0.003);
+    tg.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
+    thock.connect(tg).connect(ctx.destination);
+    thock.start(t);
+    thock.stop(t + 0.06);
+  }
 
-    gain.gain.setValueAtTime(0.0001, t);
-    gain.gain.exponentialRampToValueAtTime(vol, t + 0.003);
-    gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-
-    osc.connect(filter);
-    osc2.connect(filter);
-    filter.connect(gain).connect(ctx.destination);
-    osc.start(t);
-    osc2.start(t);
-    osc.stop(t + dur + 0.02);
-    osc2.stop(t + dur + 0.02);
+  function playWinChime() {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    if (ctx.state === 'suspended') { ctx.resume().catch(() => {}); return; }
+    const t = ctx.currentTime + 0.01;
+    [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(freq, t + i * 0.08);
+      g.gain.setValueAtTime(0.0001, t + i * 0.08);
+      g.gain.exponentialRampToValueAtTime(0.12, t + i * 0.08 + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.08 + 0.32);
+      o.connect(g).connect(ctx.destination);
+      o.start(t + i * 0.08);
+      o.stop(t + i * 0.08 + 0.34);
+    });
   }
 
   function segmentAt(rotation) {
@@ -137,7 +193,8 @@
     verdict.textContent = 'Berputar\u2026';
     hint.textContent = '';
     ensureAudio();
-    stopSfx(tadaSfx);
+    primeSfx(tadaSfx);
+    tick(0.95);
 
     const target = current + 1440 + Math.random() * 360;
     const start = performance.now();
