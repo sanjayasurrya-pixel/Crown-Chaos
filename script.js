@@ -121,7 +121,7 @@
     bp.frequency.value = 1600 + v * 2600;
     bp.Q.value = 0.9;
     const ng = ctx.createGain();
-    const nVol = 0.12 + v * 0.28;
+    const nVol = 0.28 + v * 0.42;
     const nDur = 0.014 + (1 - v) * 0.012;
     ng.gain.setValueAtTime(0.0001, t);
     ng.gain.exponentialRampToValueAtTime(nVol, t + 0.001);
@@ -135,7 +135,7 @@
     body.frequency.setValueAtTime(220 + v * 340, t);
     body.frequency.exponentialRampToValueAtTime(75 + (1 - v) * 25, t + 0.055);
     const bg = ctx.createGain();
-    const bVol = 0.06 + v * 0.12;
+    const bVol = 0.14 + v * 0.2;
     const bDur = 0.05 + (1 - v) * 0.035;
     bg.gain.setValueAtTime(0.0001, t);
     bg.gain.exponentialRampToValueAtTime(bVol, t + 0.002);
@@ -153,7 +153,7 @@
     thock.frequency.exponentialRampToValueAtTime(55, t + 0.04);
     const tg = ctx.createGain();
     tg.gain.setValueAtTime(0.0001, t);
-    tg.gain.exponentialRampToValueAtTime(0.03 + v * 0.04, t + 0.003);
+    tg.gain.exponentialRampToValueAtTime(0.08 + v * 0.1, t + 0.003);
     tg.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
     thock.connect(tg).connect(ctx.destination);
     thock.start(t);
@@ -171,7 +171,7 @@
       o.type = 'sine';
       o.frequency.setValueAtTime(freq, t + i * 0.08);
       g.gain.setValueAtTime(0.0001, t + i * 0.08);
-      g.gain.exponentialRampToValueAtTime(0.12, t + i * 0.08 + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.16, t + i * 0.08 + 0.01);
       g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.08 + 0.32);
       o.connect(g).connect(ctx.destination);
       o.start(t + i * 0.08);
