@@ -1,0 +1,747 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buku Pedoman &mdash; Life on Dungeon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pedoman.css">
+</head>
+<body>
+
+<div class="parallax" aria-hidden="true">
+  <img class="parallax-item p-kastil" data-speed="0.07" src="images/Petak_Lingkaran_9_Desain_Terpisah/05_kastil.png" alt="">
+  <img class="parallax-item p-koin" data-speed="0.14" src="images/Petak_Lingkaran_9_Desain_Terpisah/06_kantong%20koin.png" alt="">
+  <img class="parallax-item p-pedang" data-speed="0.1" src="images/Petak_Lingkaran_9_Desain_Terpisah/04_pedang.png" alt="">
+  <img class="parallax-item p-spinner" data-speed="0.12" src="images/Petak_Lingkaran_9_Desain_Terpisah/07_spinner.png" alt="">
+</div>
+
+<nav class="floatnav" aria-label="Navigasi bab">
+  <div class="floatnav-fill" id="navFill" aria-hidden="true"></div>
+  <div class="floatnav-scroll">
+    <a href="#tentang">Tentang</a>
+    <a href="#aturan">Aturan</a>
+    <a href="#setup">Setup</a>
+    <a href="#fungsi">Fungsi</a>
+    <a href="#petak">Petak</a>
+    <a href="#kartu">Kartu</a>
+    <a href="#zone">Zone</a>
+    <a href="#akhir">Menang</a>
+  </div>
+  <span class="floatnav-sep" aria-hidden="true"></span>
+  <a href="index.html" class="nav-spinner">Spinner</a>
+</nav>
+
+<header class="masthead">
+  <img class="game-logo" src="images/Logo%20Life%20on%20Dungeon.png" alt="Logo Life on Dungeon">
+  <div class="hero-copy">
+    <p class="eyebrow">Buku Panduan Resmi</p>
+    <p class="edition">Pedoman &amp; Peraturan Meja</p>
+    <ul class="factline">
+      <li>2&ndash;4 pemain</li>
+      <li>Modal awal 100 Koin</li>
+      <li>24 kartu action &middot; 45 tantangan</li>
+      <li>30&ndash;45 menit</li>
+    </ul>
+    <a class="back-link" href="index.html">&larr; Kembali ke permainan</a>
+  </div>
+
+    <div class="search-wrap" role="search">
+      <label class="search-label" for="ruleSearch">Cari di buku pedoman</label>
+      <div class="search-field">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="10.5" cy="10.5" r="5.5"/>
+          <path d="M15 15l4.5 4.5"/>
+        </svg>
+        <input id="ruleSearch" class="search-input" type="search" placeholder="Cari kartu, petak, atau aturan..." autocomplete="off" spellcheck="false">
+        <button type="button" class="search-clear" id="searchClear" aria-label="Hapus pencarian" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M6 6l12 12M18 6l-12 12"/>
+          </svg>
+        </button>
+      </div>
+      <p class="search-status" id="searchStatus" role="status" aria-live="polite"></p>
+    </div>
+  </header>
+
+<nav class="toc" aria-label="Daftar isi">
+  <ol>
+    <li><a href="#tentang">Tentang permainan</a></li>
+    <li><a href="#aturan">Aturan dasar</a></li>
+    <li><a href="#setup">Setup permainan</a></li>
+    <li><a href="#fungsi">Fungsi komponen</a></li>
+    <li><a href="#petak">Jenis petak</a></li>
+    <li><a href="#kartu">Kartu dalam permainan</a></li>
+    <li><a href="#zone">Zone &amp; sewa</a></li>
+    <li><a href="#akhir">Menang &amp; saran bermain</a></li>
+  </ol>
+</nav>
+
+<main class="book">
+
+  <section id="tentang">
+    <h2>Tentang permainan</h2>
+    <p>Life of Dungeon adalah permainan papan strategi dan keberuntungan bertema kerajaan dan dungeon. Kamu mengelola Koin, memutar spinner, membeli rumah, dan memakai kartu di momen yang tepat &mdash; semua demi menjadi pemain dengan kekayaan tertinggi di akhir permainan.</p>
+    <blockquote>Setiap petak adalah cerita. Setiap putaran spinner adalah takdir.</blockquote>
+    <h3>Komponen di dalam kotak</h3>
+    <ul class="komponen">
+      <li>Papan game</li>
+      <li>1 manual book</li>
+      <li>4 pion karakter</li>
+      <li>4 karakter mana</li>
+      <li>1 slot kartu</li>
+      <li>1 slot koin</li>
+      <li>12 macam kartu Battle &times; 4</li>
+      <li>24 kartu Action</li>
+      <li>45 kartu Challenge</li>
+      <li>4 kartu Mana</li>
+      <li>2 jenis Kartu Zone</li>
+      <li>Koin (50, 20, 10, 5, 2, 1)</li>
+    </ul>
+  </section>
+
+  <section id="aturan">
+    <h2>Aturan dasar</h2>
+
+    <article>
+      <h3>Peraturan umum</h3>
+      <ol>
+        <li>Dimainkan 2&ndash;4 pemain, masing-masing memakai 1 pion karakter.</li>
+        <li>Modal awal: 100 Koin.</li>
+        <li>Mulai dari petak START, bergerak searah jarum jam.</li>
+        <li>Semua transaksi melewati Menteri Keuangan.</li>
+      </ol>
+    </article>
+
+    <article>
+      <h3>Peraturan spinner</h3>
+      <ol>
+        <li>Wajib diputar di awal giliran. Angka (1&ndash;10) = jumlah langkah pion.</li>
+        <li>Warna merah dan hitam menentukan harga beli/jual kartu dan Zone.</li>
+        <li>Spinner juga dipakai untuk efek kartu Payday dan Gacha.</li>
+        <li>Pemain yang kalah battle mundur sebanyak angka spin.</li>
+      </ol>
+    </article>
+
+    <article>
+      <h3>Peraturan pergerakan</h3>
+      <ol>
+        <li>Pemain bergerak sesuai angka spinner, lalu wajib menjalankan instruksi petak tempat berhenti.</li>
+        <li>Giliran berpindah setelah seluruh instruksi selesai.</li>
+        <li>Pemain bangkrut dinyatakan eliminasi.</li>
+      </ol>
+    </article>
+  </section>
+
+  <section id="setup">
+    <h2>Setup permainan</h2>
+    <p>Siapkan komponen ini sebelum giliran pertama dimulai. Susun papan di tengah, letakkan tumpukan kartu di sisi yang mudah dijangkau, lalu siapkan setiap pemain.</p>
+
+    <figure class="setup-video">
+      <div class="setup-video-frame">
+        <video controls playsinline preload="metadata">
+          <source src="video/Panduan%20Setup.mp4" type="video/mp4">
+          Browser kamu tidak mendukung pemutar video.
+        </video>
+      </div>
+      <figcaption>
+        <span class="setup-name">Panduan Setup</span>
+        <span class="setup-desc">Tonton urutan menyiapkan papan dan komponen sebelum bermain.</span>
+      </figcaption>
+    </figure>
+
+    <div class="setup-grid">
+      <figure class="setup-item setup-map">
+        <div class="setup-media">
+          <img src="images/Artboard 4.jpg" alt="Papan permainan Life of Dungeon" loading="lazy">
+        </div>
+        <figcaption>
+          <span class="setup-name">Map</span>
+          <span class="setup-desc">Keluarkan Papan Permainan dari kotak dan Letakkan di tengah area permainan.</span>
+        </figcaption>
+      </figure>
+
+      <figure class="setup-item setup-wide">
+        <div class="setup-media"><img src="images/pion.png" alt="Pion karakter" loading="lazy"></div>
+        <figcaption>
+          <span class="setup-name">Pion Karakter</span>
+          <span class="setup-desc">Letakkan pion karakter di area slot pion yang ada di pojok kiri bawah papan.</span>
+        </figcaption>
+      </figure>
+
+      <figure class="setup-item setup-wide">
+        <div class="setup-media"><img src="images/token%20karakter.png" alt="Token karakter" loading="lazy"></div>
+        <figcaption>
+          <span class="setup-name">Token Karakter</span>
+          <span class="setup-desc">Pilih satu token karakter untuk mewakili pemain di papan.</span>
+        </figcaption>
+      </figure>
+
+      <figure class="setup-item setup-wide">
+        <div class="setup-media"><img src="images/slot%20kartu.png" alt="Slot kartu" loading="lazy"></div>
+        <figcaption>
+          <span class="setup-name">Slot Kartu</span>
+          <span class="setup-desc">Letakkan Slot Kartu di samping kanan Papan Permainan.</span>
+        </figcaption>
+      </figure>
+
+      <figure class="setup-item setup-wide">
+        <div class="setup-media"><img src="images/slot%20koin.png" alt="Slot koin" loading="lazy"></div>
+        <figcaption>
+          <span class="setup-name">Slot Koin</span>
+          <span class="setup-desc">Letakkan Slot Koin di samping kiri Papan Permainan.</span>
+        </figcaption>
+      </figure>
+
+      <figure class="setup-item setup-card">
+        <div class="setup-media"><img src="images/kartu action.png" alt="Kartu Action" loading="lazy"></div>
+        <figcaption>
+          <span class="setup-name"><img class="inline-icon" src="images/Petak_Lingkaran_9_Desain_Terpisah/09_tanda_seru_kuning.png" alt="" aria-hidden="true">Kartu Action</span>
+          <span class="setup-desc">Letakkan Kartu Action di slot kartu yang sudah disediakan.</span>
+        </figcaption>
+      </figure>
+
+      <figure class="setup-item setup-card">
+        <div class="setup-media"><img src="images/kartu challenge.png" alt="Kartu Challenge" loading="lazy"></div>
+        <figcaption>
+          <span class="setup-name"><img class="inline-icon" src="images/Petak_Lingkaran_9_Desain_Terpisah/08_tanda_seru_abu.png" alt="" aria-hidden="true">Kartu Challenge</span>
+          <span class="setup-desc">Letakkan Kartu Challenge di slot kartu yang sudah disediakan.</span>
+        </figcaption>
+      </figure>
+
+      <figure class="setup-item setup-card">
+        <div class="setup-media"><img src="images/kartu wilayah.png" alt="Kartu Zone" loading="lazy"></div>
+        <figcaption>
+          <span class="setup-name"><img class="inline-icon" src="images/Petak_Lingkaran_9_Desain_Terpisah/05_kastil.png" alt="" aria-hidden="true">Kartu Zone</span>
+          <span class="setup-desc">Letakkan Kartu Zone di slot kartu yang sudah disediakan.</span>
+        </figcaption>
+      </figure>
+
+      <figure class="setup-item setup-card">
+        <div class="setup-media"><img src="images/kartu battle.png" alt="Kartu Battle" loading="lazy"></div>
+        <figcaption>
+          <span class="setup-name"><img class="inline-icon" src="images/Petak_Lingkaran_9_Desain_Terpisah/04_pedang.png" alt="" aria-hidden="true">Kartu Battle</span>
+          <span class="setup-desc">Ambil masing-masing satu tumpukkan Kartu Battle setiap pemain.</span>
+        </figcaption>
+      </figure>
+
+      <figure class="setup-item setup-wide">
+        <div class="setup-media"><img src="images/desain koin.png" alt="Koin permainan" loading="lazy"></div>
+        <figcaption>
+          <span class="setup-name">Koin</span>
+          <span class="setup-desc">Letakkan Koin di Slot Koin yang sudah disediakan.</span>
+        </figcaption>
+      </figure>
+
+      <figure class="setup-item setup-wide">
+        <div class="setup-media"><img src="images/ambil%20koin.png" alt="Ambil 100 koin" loading="lazy"></div>
+        <figcaption>
+          <span class="setup-name">Ambil 100 Koin</span>
+          <span class="setup-desc">Setiap pemain mengambil modal awal 100 koin, dengan pecahan (50,20,10,10,5,2,2,1).</span>
+        </figcaption>
+      </figure>
+
+      <figure class="setup-item setup-map setup-mana">
+        <div class="setup-media"><img src="images/kartu mana.png" alt="Kartu Mana" loading="lazy"></div>
+        <figcaption>
+          <span class="setup-name">Kartu Mana</span>
+          <span class="setup-desc">Ambil masing-masing satu kartu Mana setiap pemain.</span>
+        </figcaption>
+      </figure>
+    </div>
+
+
+  </section>
+
+  <section id="fungsi">
+    <h2>Fungsi komponen</h2>
+    <p>Fungsi setiap komponen yang digunakan saat setup dan selama permainan.</p>
+    <div class="table-wrap"><table>
+      <thead>
+        <tr><th scope="col">Komponen</th><th scope="col">Fungsi</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Map (Papan Permainan)</td><td>Jalur utama pergerakan pemain dari START hingga akhir permainan.</td></tr>
+        <tr><td>Pion Karakter</td><td>Penanda posisi pemain di papan permainan.</td></tr>
+        <tr><td>Token Karakter</td><td>Identitas pemain untuk membedakan kepemilikan/karakter tiap pemain.</td></tr>
+        <tr><td>Kartu Action</td><td>Kartu kejadian yang diambil saat mendarat di petak tanda seru abu; efeknya wajib dijalankan.</td></tr>
+        <tr><td>Kartu Challenge</td><td>Kartu tantangan yang diambil saat mendarat di petak tanda seru kuning.</td></tr>
+        <tr><td>Kartu Zone</td><td>Menandai kepemilikan rumah serta informasi harga dan sewa.</td></tr>
+        <tr><td>Kartu Battle</td><td>Digunakan saat berada di petak Battle untuk menyerang/bertahan sesuai efek kartu.</td></tr>
+        <tr><td>Slot Kartu</td><td>Tempat menyusun tumpukan kartu Action, Challenge, dan Zone agar rapi.</td></tr>
+        <tr><td>Slot Koin</td><td>Tempat menyimpan koin bank selama permainan.</td></tr>
+        <tr><td>Koin</td><td>Mata uang utama untuk transaksi, membayar sewa, dan menyelesaikan efek kartu.</td></tr>
+        <tr><td>Ambil 100 Koin</td><td>Modal awal tiap pemain sebesar 100 koin (50,20,10,10,5,2,2,1).</td></tr>
+        <tr><td>Kartu Mana</td><td>Penanda/kapasitas mana pemain saat menerima serangan atau efek kartu tertentu.</td></tr>
+        <tr><td>Manual Book</td><td>Panduan aturan permainan untuk referensi selama bermain.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="petak">
+    <h2>Jenis petak</h2>
+    <p>Papan memiliki enam jenis petak. Kenali ikonnya agar kamu tahu tindakan apa yang harus dilakukan saat pion berhenti.</p>
+
+    <div class="petak-grid">
+      <article class="petak petak-gold">
+        <div class="petak-head">
+          <span class="petak-icon petak-icon-treasure" aria-hidden="true"></span>
+          <div>
+            <h3>Treasure</h3>
+            <p class="tag">+ Koin</p>
+          </div>
+        </div>
+        <p>Kamu menerima koin dari Menteri sebesar angka hasil spin.</p>
+      </article>
+
+      <article class="petak petak-red">
+        <div class="petak-head">
+          <span class="petak-icon petak-icon-battle" aria-hidden="true"></span>
+          <div>
+            <h3>Battle</h3>
+            <p class="tag">Serang</p>
+          </div>
+        </div>
+        <p>Pilih satu lawan, ambil 2 kartu dari tumpukan kartu Battle-mu, lalu jalankan.</p>
+      </article>
+
+      <article class="petak petak-purple">
+        <div class="petak-head">
+          <span class="petak-icon petak-icon-zone" aria-hidden="true"></span>
+          <div>
+            <h3>Zone</h3>
+            <p class="tag">Beli / Sewa</p>
+          </div>
+        </div>
+        <p>Beli Zone kosong atau bayar sewa saat berhenti di Zone pemain lain.</p>
+      </article>
+
+      <article class="petak petak-card">
+        <div class="petak-head">
+          <span class="petak-icon petak-icon-action" aria-hidden="true"></span>
+          <div>
+            <h3>Action</h3>
+            <p class="tag">Ambil kartu</p>
+          </div>
+        </div>
+        <p>Ambil satu Kartu Action dan jalankan efeknya sebelum giliran berpindah.</p>
+      </article>
+
+      <article class="petak petak-dark">
+        <div class="petak-head">
+          <span class="petak-icon petak-icon-challenge" aria-hidden="true"></span>
+          <div>
+            <h3>Challenges</h3>
+            <p class="tag">Tantangan</p>
+          </div>
+        </div>
+        <p>Ambil satu Kartu Tantangan. Selesaikan tantangannya sesuai instruksi kartu.</p>
+      </article>
+
+      <article class="petak petak-teal">
+        <div class="petak-head">
+          <span class="petak-icon petak-icon-spinner" aria-hidden="true"></span>
+          <div>
+            <h3>Spinner</h3>
+            <p class="tag">Putar lagi</p>
+          </div>
+        </div>
+        <p>Putar spinner untuk menentukan efek atau langkah tambahan sesuai aturan petak.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="kartu">
+    <h2>Kartu dalam permainan</h2>
+
+    <h3><img class="heading-icon" src="images/Petak_Lingkaran_9_Desain_Terpisah/09_tanda_seru_kuning.png" alt="" aria-hidden="true">Kartu Action (24 kartu)</h3>
+    <p>Semua efek ini wajib dijalankan. Jika koinmu tidak cukup untuk membayar, kamu wajib menjual aset atau berhutang ke Menteri Keuangan.</p>
+    <div class="table-wrap"><table>
+      <thead>
+        <tr><th scope="col">Kartu</th><th scope="col">Efek</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Pajak Kerajaan</td><td>Bayar 3 Koin ke bank</td></tr>
+        <tr><td>Hadiah Raja</td><td>+5 Koin dari bank</td></tr>
+        <tr><td>Serangan Bandit</td><td>Kehilangan 2 Koin</td></tr>
+        <tr><td>Bantuan Rakyat</td><td>+3 Koin dari bank</td></tr>
+        <tr><td>Undangan Istana</td><td>Maju 2 petak</td></tr>
+        <tr><td>Jalan Tersembunyi</td><td>Mundur 2 petak</td></tr>
+        <tr><td>Perdagangan Kerajaan</td><td>Tukar 2 Koin menjadi 5 Koin</td></tr>
+        <tr><td>Festival Kerajaan</td><td>Semua pemain +2 Koin</td></tr>
+        <tr><td>Perintah Raja</td><td>Lewati 1 giliran</td></tr>
+        <tr><td>Keberuntungan Pedagang</td><td>Ambil 1 kartu tambahan</td></tr>
+        <tr><td>Penjaga Gerbang</td><td>Bayar 2 Koin untuk lewat</td></tr>
+        <tr><td>Harta Karun</td><td>+4 Koin dari bank</td></tr>
+        <tr><td>Serangan Naga</td><td>Pilih satu pemain untuk mundur 3 petak</td></tr>
+        <tr><td>Jalan Rahasia</td><td>Maju 3 petak</td></tr>
+        <tr><td>Kutukan Penyihir</td><td>Pemain pilihanmu harus melewatkan 1 giliran</td></tr>
+        <tr><td>Perlindungan Ksatria</td><td>Abaikan efek negatif dari satu kartu yang diterima</td></tr>
+        <tr><td>Portal Ajaib</td><td>Pindah ke petak Action terdekat</td></tr>
+        <tr><td>Serangan Mendadak</td><td>Pilih satu pemain untuk mundur 2 petak</td></tr>
+        <tr><td>Berkah Kerajaan</td><td>Mainkan satu giliran tambahan</td></tr>
+        <tr><td>Jebakan Dungeon</td><td>Mundur 3 petak</td></tr>
+        <tr><td>Perintah Ratu</td><td>Tentukan satu pemain untuk maju 2 petak</td></tr>
+        <tr><td>Ramalan Penyihir</td><td>Lihat 3 kartu teratas dari tumpukan kartu Action, lalu pilih 1 kartu untuk digunakan</td></tr>
+        <tr><td>Perang Antar Kerajaan</td><td>Semua pemain melakukan suit. Pemain yang kalah harus melewatkan 1 giliran</td></tr>
+        <tr><td>Kebangkitan Pahlawan</td><td>Batalkan efek kartu Action yang baru saja diberikan kepadamu</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3><img class="heading-icon" src="images/Petak_Lingkaran_9_Desain_Terpisah/04_pedang.png" alt="" aria-hidden="true">Kartu Battle (12 macam)</h3>
+    <p>Digunakan saat berada di petak Battle. Setiap pemain memiliki satu tumpukan kartu Battle.</p>
+    <div class="table-wrap"><table>
+      <thead>
+        <tr><th scope="col">Kartu</th><th scope="col">Efek</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Satu Belati Lempar</td><td>1 Serangan, mainkan 1 kartu lagi.</td></tr>
+        <tr><td>Dua Belati Lempar</td><td>2 Serangan.</td></tr>
+        <tr><td>Semua Belati Lempar</td><td>3 Serangan.</td></tr>
+        <tr><td>Penyamaran Cerdik</td><td>Membuatmu kebal dari segala serangan atau efek lawan hingga giliranmu berikutnya.</td></tr>
+        <tr><td>Aksi Licik</td><td>Mainkan 2 kartu lagi di giliran yang sama.</td></tr>
+        <tr><td>Copet</td><td>Ambil 1 kartu acak dari tangan lawan dan langsung mainkan kartu tersebut.</td></tr>
+        <tr><td>Serangan Diam-Diam!</td><td>2 Serangan, mainkan 1 kartu lagi.</td></tr>
+        <tr><td>Ramuan Curian</td><td>1 Pulih HP, ambil 1 kartu.</td></tr>
+        <tr><td>Pasukan Preman</td><td>2 Perisai (Pertahanan).</td></tr>
+        <tr><td>Ular Bersayap</td><td>1 Perisai, ambil 1 kartu.</td></tr>
+        <tr><td>Lebih Banyak Belati Lagi</td><td>1 Serangan, ambil 1 kartu, mainkan 1 kartu lagi.</td></tr>
+        <tr><td>Teman Kecilku</td><td>3 Perisai (Pertahanan).</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3><img class="heading-icon" src="images/Petak_Lingkaran_9_Desain_Terpisah/08_tanda_seru_abu.png" alt="" aria-hidden="true">45 Kartu Tantangan (7 kategori)</h3>
+    <p>Ditarik saat pion mendarat di petak tanda seru abu.</p>
+    <div class="table-wrap"><table>
+      <thead>
+        <tr><th scope="col">Kategori</th><th scope="col">Jumlah</th><th scope="col">Contoh kartu</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Direct Attack</td><td>5 kartu</td><td>Tebasan Kilat, Amukan Monster</td></tr>
+        <tr><td>Magic &amp; Mana</td><td>5 kartu</td><td>Ledakan Bola Api, Meditasi Gua</td></tr>
+        <tr><td>Traps &amp; Hazards</td><td>5 kartu</td><td>Jebakan Duri, Pintu Terkunci</td></tr>
+        <tr><td>Treasure &amp; Gacha</td><td>5 kartu</td><td>Harta Karun Naga, Kotak Pandora</td></tr>
+        <tr><td>Chaos &amp; Mayhem</td><td>5 kartu</td><td>Pencuri Licik, Pertukaran Dimensi</td></tr>
+        <tr><td>Boss &amp; Economy</td><td>5 kartu</td><td>Penjaga Gerbang, Pajak Dungeon</td></tr>
+        <tr><td>Eksplorasi &amp; Taktik</td><td>15 kartu</td><td>Kunci Kerangka, Pahlawan Dungeon</td></tr>
+      </tbody>
+    </table></div>
+    <p class="contoh">Contoh kartu &mdash; <strong>Tebasan Kilat</strong> (Direct Attack): putar spinner. Ganjil: berikan 2 damage ke pemain di petak terdekat. Genap: kamu sendiri kehilangan 1 Mana.</p>
+    <p class="contoh">Contoh kartu &mdash; <strong>Harta Karun Naga</strong> (Treasure): ambil langsung 6 Koin emas dari bank, tanpa spin dan tanpa syarat.</p>
+    <p class="contoh">Contoh kartu Eksplorasi: <strong>Kunci Kerangka</strong> (buka 1 pintu terkunci gratis), <strong>Mata Air Penyembuhan</strong> (pulihkan 2 Mana atau +2 Koin), <strong>Lorong Berduri</strong> (bayar 1 Koin atau mundur 1 petak), <strong>Sergapan Orc</strong> (battle mendadak, ATK 2), <strong>Gulungan Penyihir</strong> (+1 pada Attack berikutnya).</p>
+  </section>
+
+  <section id="zone">
+    <h2><img class="heading-icon" src="images/Petak_Lingkaran_9_Desain_Terpisah/05_kastil.png" alt="" aria-hidden="true">Zone &amp; sewa</h2>
+    <p>Untuk membeli, kamu harus berhenti tepat di petak Zone yang belum dimiliki, lalu memutar spinner: warna merah memakai harga merah, warna hitam memakai harga hitam. Tidak boleh membeli jika koin tidak cukup.</p>
+    <div class="table-wrap"><table>
+      <thead>
+        <tr><th scope="col">Rumah</th><th scope="col">Harga beli (merah / hitam)</th><th scope="col">Harga jual (merah / hitam)</th><th scope="col">Sewa</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Pondok Perkampungan <span class="tier">Tier 1 &mdash; Subur Vale</span></td><td>15 / 20 Koin</td><td>30 / 45 Koin</td><td>10 Koin</td></tr>
+        <tr><td>Rumah Batu Gothic <span class="tier">Tier 2 &mdash; Benteng Lembah Berkabut</span></td><td>20 / 25 Koin</td><td>35 / 50 Koin</td><td>15 Koin</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="akhir">
+    <h2>Menang &amp; saran bermain</h2>
+    <article>
+      <h3>Perhitungan akhir</h3>
+      <p>Pemenang adalah pemain dengan kekayaan bersih tertinggi: total Koin ditambah nilai rumah dan aset, dikurangi seluruh utang. Jika seri, pemilik rumah terbanyak menang.</p>
+    </article>
+    <article>
+      <h3>Saran dari sang Menteri</h3>
+      <ul>
+        <li><strong>Kelola koin.</strong> Sisihkan modal untuk sewa mendadak; jangan habiskan seluruh koin dalam satu ronde pembelian.</li>
+        <li><strong>Investasi Zone.</strong> Pondok lebih murah, Batu Gothic sewanya lebih tinggi. Campur tipe rumah agar pendapatan stabil.</li>
+        <li><strong>Kartu adalah senjata.</strong> Simpan kartu Battle untuk momen krusial &mdash; serangan besar bisa membalik keadaan.</li>
+      </ul>
+    </article>
+    <p class="closing">Selamat menjelajah, calon Raja Dungeon!</p>
+  </section>
+
+</main>
+
+<footer class="colophon">
+  <p>~ Life of Dungeon ~</p>
+  <p>Terima kasih &middot; Selamat bermain &middot; Edisi Meja</p>
+</footer>
+
+  <audio id="bgm" src="audio/backsound.mp3" loop preload="auto"></audio>
+  <button type="button" class="bgm-toggle" id="bgmToggle" aria-pressed="true" aria-label="Matikan musik latar">Musik</button>
+
+  <script src="bgm.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script>
+  (function () {
+    var nav = document.querySelector('.floatnav');
+    var fill = document.getElementById('navFill');
+    var scroller = nav.querySelector('.floatnav-scroll');
+    var links = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
+    var sections = links.map(function (a) {
+      return document.getElementById(a.getAttribute('href').slice(1));
+    });
+
+    function setFill(link) {
+      if (!link || link.hidden) { fill.style.width = '0px'; return; }
+      var baseLeft = scroller.offsetLeft;
+      var left = baseLeft + link.offsetLeft - scroller.scrollLeft;
+      var right = left + link.offsetWidth;
+      var minLeft = baseLeft;
+      var maxRight = baseLeft + scroller.clientWidth;
+      var vLeft = Math.max(left, minLeft);
+      var vRight = Math.min(right, maxRight);
+      fill.style.left = vLeft + 'px';
+      fill.style.width = Math.max(0, vRight - vLeft) + 'px';
+    }
+
+    var smooth = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    function centerLink(link) {
+      var target = link.offsetLeft - (scroller.clientWidth - link.offsetWidth) / 2;
+      scroller.scrollTo({ left: Math.max(0, target), behavior: smooth });
+    }
+
+    var manualId = null;
+    var manualTimer = 0;
+
+    function setActiveById(id) {
+      var idx = -1;
+      for (var i = 0; i < sections.length; i++) {
+        if (sections[i] && sections[i].id === id) { idx = i; break; }
+      }
+      if (idx < 0 || links[idx].hidden) return;
+      links.forEach(function (a, i) { a.classList.toggle('active', i === idx); });
+      setFill(links[idx]);
+      centerLink(links[idx]);
+    }
+
+    function update() {
+      var visibleSections = sections.filter(function (s) { return s && !s.hidden; });
+      if (!visibleSections.length) { fill.style.width = '0px'; return; }
+      if (manualId) { setActiveById(manualId); return; }
+      var pos = window.scrollY + 150;
+      var current = visibleSections[0];
+      for (var i = 0; i < visibleSections.length; i++) {
+        var top = visibleSections[i].getBoundingClientRect().top + window.scrollY;
+        if (top <= pos) current = visibleSections[i];
+      }
+      var idx = sections.indexOf(current);
+      links.forEach(function (a, i) { a.classList.toggle('active', i === idx); });
+      if (links[idx] && !links[idx].hidden) {
+        setFill(links[idx]);
+        centerLink(links[idx]);
+      }
+    }
+
+    function releaseManual() { manualId = null; clearTimeout(manualTimer); manualTimer = 0; update(); }
+
+    links.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var id = a.getAttribute('href').slice(1);
+        var target = document.getElementById(id);
+        if (!target) return;
+        e.preventDefault();
+        manualId = id;
+        clearTimeout(manualTimer);
+        manualTimer = setTimeout(releaseManual, 1400);
+        setActiveById(id);
+        var offset = 132;
+        if (window.__lenis) {
+          window.__lenis.scrollTo(target, { offset: -offset });
+        } else {
+          var top = target.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top: Math.max(0, top), behavior: smooth });
+        }
+      });
+    });
+
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (evt) {
+      window.addEventListener(evt, function (e) {
+        if (!manualId) return;
+        if (evt === 'keydown') {
+          var keys = ['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '];
+          if (keys.indexOf(e.key) === -1) return;
+        }
+        releaseManual();
+      }, { passive: true });
+    });
+
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', function () { requestAnimationFrame(update); });
+    window.addEventListener('load', update);
+    scroller.addEventListener('scroll', function () {
+      var active = nav.querySelector('a.active');
+      if (active) requestAnimationFrame(function () { setFill(active); });
+    }, { passive: true });
+    if (window.ResizeObserver && scroller) {
+      var ro = new ResizeObserver(function () { requestAnimationFrame(update); });
+      ro.observe(scroller);
+    }
+
+    var searchInput = document.getElementById('ruleSearch');
+    var searchClear = document.getElementById('searchClear');
+    var searchStatus = document.getElementById('searchStatus');
+    var toc = document.querySelector('.toc');
+    var book = document.querySelector('.book');
+    var tocLinks = Array.prototype.slice.call(toc.querySelectorAll('a[href^="#"]'));
+    var emptyMsg = document.createElement('p');
+    emptyMsg.className = 'search-empty';
+    emptyMsg.hidden = true;
+    emptyMsg.innerHTML = '<strong>Tidak ada hasil</strong>Coba kata lain, misalnya "battle", "sewa", atau "naga".';
+    book.parentNode.insertBefore(emptyMsg, book);
+
+    function normalize(text) {
+      return (text || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+    }
+
+    function sectionItems(section) {
+      return Array.prototype.slice.call(section.querySelectorAll(
+        '.petak, tbody tr, .spesial li, .komponen li, #aturan article, .contoh, .setup-item'
+      ));
+    }
+
+    function applySearch() {
+      var raw = searchInput.value;
+      var query = normalize(raw);
+      searchClear.hidden = raw.length === 0;
+
+      sections.forEach(function (section) {
+        if (!section) return;
+        var items = sectionItems(section);
+        var sectionMatch = !query || normalize(section.textContent).indexOf(query) !== -1;
+        var visibleCount = 0;
+
+        items.forEach(function (item) {
+          var match = !query || normalize(item.textContent).indexOf(query) !== -1;
+          var show = !query || match;
+          item.hidden = !show;
+          if (show) visibleCount++;
+        });
+
+        var hasItems = items.length > 0;
+        var showSection = !query || (hasItems ? visibleCount > 0 : sectionMatch);
+        section.hidden = !showSection;
+
+        var tocLink = tocLinks.find(function (a) { return a.getAttribute('href') === '#' + section.id; });
+        if (tocLink) tocLink.parentElement.hidden = !showSection;
+
+        var navLink = links.find(function (a) { return a.getAttribute('href') === '#' + section.id; });
+        if (navLink) navLink.hidden = !showSection;
+
+        Array.prototype.slice.call(section.querySelectorAll('.table-wrap')).forEach(function (wrap) {
+          var rows = wrap.querySelectorAll('tbody tr');
+          var any = Array.prototype.some.call(rows, function (r) { return !r.hidden; });
+          var hideBlock = !!(query && !any);
+          wrap.hidden = hideBlock;
+          var prev = wrap.previousElementSibling;
+          var steps = 0;
+          while (prev && steps < 3) {
+            if (prev.tagName === 'H3') { prev.hidden = hideBlock; break; }
+            if (prev.tagName === 'P') { prev.hidden = hideBlock; }
+            prev = prev.previousElementSibling;
+            steps++;
+          }
+        });
+      });
+
+      var visibleSections = sections.filter(function (s) { return s && !s.hidden; });
+      toc.hidden = query && visibleSections.length === 0;
+      emptyMsg.hidden = !(query && visibleSections.length === 0);
+
+      if (!query) {
+        searchStatus.textContent = '';
+      } else if (visibleSections.length === 0) {
+        searchStatus.textContent = 'Tidak ada bagian yang cocok dengan "' + raw.trim() + '".';
+      } else {
+        var label = visibleSections.length === 1 ? 'bagian' : 'bagian';
+        searchStatus.textContent = visibleSections.length + ' ' + label + ' ditemukan.';
+      }
+
+      update();
+    }
+
+    searchInput.addEventListener('input', applySearch);
+    searchClear.addEventListener('click', function () {
+      searchInput.value = '';
+      searchInput.focus();
+      applySearch();
+    });
+    searchInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && searchInput.value) {
+        searchInput.value = '';
+        applySearch();
+      }
+    });
+
+    update();
+
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduceMotion && window.gsap && window.ScrollTrigger) {
+      gsap.registerPlugin(ScrollTrigger);
+      var mm = gsap.matchMedia();
+
+      mm.add('(min-width: 801px)', function () {
+        var lenis = window.Lenis ? new Lenis({ duration: 1.05, smoothWheel: true }) : null;
+        var ticker;
+        if (lenis) {
+          window.__lenis = lenis;
+          lenis.on('scroll', ScrollTrigger.update);
+          lenis.on('scroll', update);
+          ticker = function (time) { lenis.raf(time * 1000); };
+          gsap.ticker.add(ticker);
+          gsap.ticker.lagSmoothing(0);
+        }
+
+        gsap.utils.toArray('.parallax-item').forEach(function (el) {
+          var speed = parseFloat(el.getAttribute('data-speed')) || 0.1;
+          gsap.to(el, {
+            y: function () { return window.innerHeight * speed * 1.8; },
+            ease: 'none',
+            scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: true }
+          });
+        });
+
+        return function () {
+          if (lenis) {
+            lenis.off('scroll', update);
+            gsap.ticker.remove(ticker);
+            lenis.destroy();
+            if (window.__lenis === lenis) window.__lenis = null;
+          }
+        };
+      });
+
+      mm.add('(max-width: 800px)', function () {
+        gsap.set('.parallax-item', { clearProps: 'transform' });
+      });
+
+      gsap.from('.masthead .crown, .masthead h1, .masthead .edition, .factline, .back-link, .search-wrap', {
+        y: 24, opacity: 0, duration: 0.8, ease: 'power2.out', stagger: 0.08, clearProps: 'transform'
+      });
+
+      gsap.utils.toArray('.book > section').forEach(function (section) {
+        var items = section.querySelectorAll('h2, h3, p, .petak, .setup-item, .setup-steps > li, table, blockquote, .contoh');
+        gsap.from(items, {
+          y: 28, opacity: 0, duration: 0.7, ease: 'power2.out', stagger: 0.04, clearProps: 'transform',
+          scrollTrigger: { trigger: section, start: 'top 82%', once: true }
+        });
+      });
+    }
+  })();
+  </script>
+
+</body>
+</html>
+
+
+
+
+
+
+

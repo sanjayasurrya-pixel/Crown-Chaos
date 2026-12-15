@@ -1,0 +1,172 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Life on Dungeon &mdash; Roda Keberuntungan Kerajaan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+  <nav class="floatnav solo" aria-label="Navigasi halaman">
+    <a href="pedoman.html" class="nav-pedoman">Buku Pedoman</a>
+  </nav>
+
+  <main class="panel">
+    <div class="logo-wrap">
+      <canvas class="logo-particles" id="logoParticles" aria-hidden="true"></canvas>
+      <img class="game-logo" src="images/Logo%20Life%20on%20Dungeon.png" alt="Logo Life on Dungeon">
+    </div>
+
+    <div class="hero-copy">
+      <p class="rule-label">The Royal Adventure</p>
+      <p class="subtitle">Roda keberuntungan kerajaan</p>
+    </div>
+
+    <div class="content">
+      <div class="wheel-wrap">
+        <svg class="pointer" viewBox="0 0 52 62" aria-hidden="true">
+          <defs>
+            <linearGradient id="ptrG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f3d27c"/>
+              <stop offset="1" stop-color="#c8922a"/>
+            </linearGradient>
+          </defs>
+          <path d="M7 5 H45 L26 58 Z" fill="url(#ptrG)" stroke="#6e4710" stroke-width="4" stroke-linejoin="round"/>
+        </svg>
+        <div class="rim">
+          <div class="wheel" id="wheel" role="img" aria-label="Roda berisi angka 1 sampai 10">
+            <div class="inner-disc" id="innerDisc" aria-hidden="true"></div>
+            <div class="hub" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="side-card">
+        <div class="rook-row">
+          <svg class="flourish" viewBox="0 0 120 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+            <path d="M116 20 H78 C64 20 64 8 74 8 C82 8 82 18 72 20 C50 24 30 12 22 20 H4"/>
+            <circle cx="60" cy="30" r="2.5" fill="currentColor" stroke="none"/>
+          </svg>
+          <svg class="rook" viewBox="0 0 40 44" fill="currentColor" aria-hidden="true">
+            <path d="M8 4 h5 v5 h4 V4 h6 v5 h4 V4 h5 v10 l-4 4 v18 h4 v4 H8 v-4 h4 V18 l-4 -4 Z"/>
+          </svg>
+          <svg class="flourish" viewBox="0 0 120 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" style="transform: scaleX(-1)">
+            <path d="M116 20 H78 C64 20 64 8 74 8 C82 8 82 18 72 20 C50 24 30 12 22 20 H4"/>
+            <circle cx="60" cy="30" r="2.5" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+
+        <h2>Wheel of Life on Dungeon</h2>
+        <p class="desc">Putar roda kerajaan untuk menentukan angka petualanganmu. Keberuntungan ada di tanganmu!</p>
+
+        <button class="spin-btn" id="spinBtn">
+          <svg viewBox="0 0 100 64" aria-hidden="true"><use href="#crownS"/><path d="M10 52 L6 16 L30 34 L50 6 L70 34 L94 16 L90 52 Z" fill="currentColor" stroke="#4a2c08" stroke-width="4" stroke-linejoin="round"/></svg>
+          Putar Spinner
+          <svg viewBox="0 0 100 64" aria-hidden="true"><path d="M10 52 L6 16 L30 34 L50 6 L70 34 L94 16 L90 52 Z" fill="currentColor" stroke="#4a2c08" stroke-width="4" stroke-linejoin="round"/></svg>
+        </button>
+
+        <hr class="divider">
+
+        <p class="result-label">Angka Terpilih</p>
+        <p class="result" id="verdict" role="status" aria-live="polite">Belum diputar</p>
+        <p class="hint" id="hint">Tekan tombol untuk memulai</p>
+      </aside>
+    </div>
+  </main>
+
+  <p class="guide-link"><a href="pedoman.html">Buku Pedoman &amp; Peraturan</a></p>
+  <footer class="site-footer"><span class="diamond">&#9670;</span> LIFE ON DUNGEON <span class="diamond">&#9670;</span></footer>
+
+  <audio id="bgm" src="audio/backsound.mp3" loop preload="auto"></audio>
+  <button type="button" class="bgm-toggle" id="bgmToggle" aria-pressed="true" aria-label="Matikan musik latar">Musik</button>
+
+  <script src="script.js"></script>
+  <script src="bgm.js"></script>
+  <script>
+  (function () {
+    var canvas = document.getElementById('logoParticles');
+    var wrap = canvas && canvas.parentElement;
+    if (!canvas || !wrap) return;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { canvas.style.display = 'none'; return; }
+    var ctx = canvas.getContext('2d');
+    var particles = [];
+    var w = 0, h = 0, dpr = 1, raf = 0;
+    var colors = ['rgba(243,210,124,', 'rgba(255,244,200,', 'rgba(217,169,74,', 'rgba(255,232,160,'];
+
+    function resize() {
+      var r = wrap.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = r.width; h = r.height;
+      canvas.width = Math.max(1, Math.floor(w * dpr));
+      canvas.height = Math.max(1, Math.floor(h * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function spawn(init) {
+      return {
+        x: w * (0.15 + Math.random() * 0.7),
+        y: h * (0.35 + Math.random() * 0.55) + (init ? (Math.random() * 40 - 20) : 0),
+        r: 1 + Math.random() * 2.4,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: -0.18 - Math.random() * 0.35,
+        a: 0,
+        maxA: 0.25 + Math.random() * 0.45,
+        life: 0,
+        maxLife: 140 + Math.random() * 140,
+        color: colors[(Math.random() * colors.length) | 0]
+      };
+    }
+
+    function reset(p) {
+      var n = spawn(false);
+      for (var k in n) p[k] = n[k];
+    }
+
+    function build() {
+      particles = [];
+      var count = Math.max(18, Math.min(36, Math.floor(w / 14)));
+      for (var i = 0; i < count; i++) {
+        var p = spawn(true);
+        p.life = Math.random() * p.maxLife;
+        particles.push(p);
+      }
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      for (var i = 0; i < particles.length; i++) {
+        var p = particles[i];
+        p.life++;
+        p.x += p.vx + Math.sin(p.life * 0.02) * 0.12;
+        p.y += p.vy;
+        var t = p.life / p.maxLife;
+        var fade = t < 0.2 ? t / 0.2 : (t > 0.75 ? (1 - t) / 0.25 : 1);
+        p.a = p.maxA * Math.max(0, fade);
+        ctx.beginPath();
+        ctx.fillStyle = p.color + p.a.toFixed(3) + ')';
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+        if (p.life >= p.maxLife || p.y < -10 || p.x < -10 || p.x > w + 10) reset(p);
+      }
+      raf = requestAnimationFrame(draw);
+    }
+
+    resize();
+    build();
+    draw();
+    window.addEventListener('resize', function () { resize(); build(); });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) { cancelAnimationFrame(raf); }
+      else { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); }
+    });
+  })();
+  </script>
+</body>
+</html>
+
