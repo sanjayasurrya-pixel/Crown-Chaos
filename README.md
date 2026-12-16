@@ -1,2 +1,2 @@
-# Life-on-Dungeon
-Board Game Life on Dungeon
+# Crown Chaos
+Board Game Crown Chaos
