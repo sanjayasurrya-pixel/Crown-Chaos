@@ -445,7 +445,7 @@
   @media (prefers-reduced-motion: reduce) {
     .crown, .rule-label, .subtitle, h1, .wheel-wrap, .pointer, .num,
     .side-card, .rook-row svg.rook, .spin-btn, .divider, .result,
-    .hint, .site-footer, .game-logo {
+    .hint, .site-footer, .game-logo, .lang-slider, .lang-option {
       transition: none;
       animation: none;
     }
@@ -497,6 +497,52 @@
   .floatnav a:focus-visible { outline: 2px solid var(--gold-dark); outline-offset: 2px; }
   .floatnav .nav-pedoman { color: var(--red); }
   .floatnav .nav-pedoman:hover, .floatnav .nav-pedoman:focus-visible { color: #8f2318; }
+  .floatnav-sep { width: 1px; height: 18px; background: rgba(74,53,28,.22); margin: 0 4px; flex: none; }
+  .lang-toggle {
+    appearance: none;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid rgba(74,53,28,.18);
+    background: #efe8d2;
+    color: var(--ink);
+    font: 700 .78rem/1 var(--body);
+    padding: 2px;
+    border-radius: 999px;
+    cursor: pointer;
+    min-width: 88px;
+    gap: 0;
+    flex: none;
+  }
+  .lang-toggle:hover { border-color: rgba(74,53,28,.3); }
+  .lang-toggle:focus-visible { outline: 2px solid var(--gold-dark); outline-offset: 2px; }
+  .lang-option {
+    position: relative;
+    z-index: 1;
+    flex: 1 1 0;
+    text-align: center;
+    padding: 8px 10px;
+    border-radius: 999px;
+    color: #6a5638;
+    transition: color .18s ease;
+    user-select: none;
+  }
+  .lang-toggle:not(.is-en) .lang-option[data-lang="id"],
+  .lang-toggle.is-en .lang-option[data-lang="en"] {
+    color: #fffaf0;
+  }
+  .lang-slider {
+    position: absolute;
+    top: 2px;
+    bottom: 2px;
+    left: 2px;
+    width: calc(50% - 2px);
+    border-radius: 999px;
+    background: linear-gradient(180deg, #c79a42 0%, #a67422 100%);
+    box-shadow: 0 1px 4px rgba(44,31,15,.18);
+    transition: transform .2s ease;
+  }
+  .lang-toggle.is-en .lang-slider { transform: translateX(100%); }
 
   @media (prefers-reduced-motion: reduce) {
     .floatnav a { transition: none; }
@@ -551,3 +597,12 @@
     .floatnav a { padding: 6px 10px; font-size: .78rem; }
   }
 
+
+@media (max-width: 600px) {
+  .lang-toggle { min-width: 72px; font-size: .7rem; }
+  .lang-option { padding: 6px 7px; }
+}
+@media (max-width: 400px) {
+  .lang-toggle { min-width: 64px; font-size: .66rem; }
+  .lang-option { padding: 5px 6px; }
+}

@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Buku Pedoman &mdash; Crown Chaos</title>
+<title data-id-html="Buku Pedoman &mdash; Crown Chaos" data-en-html="Guidebook &mdash; Crown Chaos">Buku Pedoman &mdash; Crown Chaos</title>
+<link rel="icon" href="images/Crown%20Chaos%20%20Logo.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -18,46 +19,52 @@
   <img class="parallax-item p-spinner" data-speed="0.12" src="images/Petak_Lingkaran_9_Desain_Terpisah/07_spinner.png" alt="">
 </div>
 
-<nav class="floatnav" aria-label="Navigasi bab">
+<nav class="floatnav" aria-label="Navigasi bab" data-id-aria-label="Navigasi bab" data-en-aria-label="Section navigation">
   <div class="floatnav-fill" id="navFill" aria-hidden="true"></div>
   <div class="floatnav-scroll">
-    <a href="#tentang">Tentang</a>
-    <a href="#aturan">Aturan</a>
-    <a href="#setup">Setup</a>
-    <a href="#petak">Petak</a>
-    <a href="#zone">Zone</a>
-    <a href="#akhir">Menang</a>
+    <a href="#tentang" data-id="Tentang" data-en="About">Tentang</a>
+    <a href="#aturan" data-id="Aturan" data-en="Rules">Aturan</a>
+    <a href="#setup" data-id="Setup" data-en="Setup">Setup</a>
+    <a href="#petak" data-id="Petak" data-en="Tiles">Petak</a>
+    <a href="#zone" data-id="Zone" data-en="Zones">Zone</a>
+    <a href="#akhir" data-id="Menang" data-en="Winning">Menang</a>
   </div>
   <span class="floatnav-sep" aria-hidden="true"></span>
   <a href="index.html" class="nav-spinner">
     <img src="images/Petak_Lingkaran_9_Desain_Terpisah/07_spinner.png" alt="" aria-hidden="true" class="spinner-icon">
-    <span class="spinner-text">Spinner</span>
+    <span class="spinner-text" data-id="Spinner" data-en="Spinner">Spinner</span>
   </a>
+  <span class="floatnav-sep" aria-hidden="true"></span>
+  <button type="button" class="lang-toggle" id="langToggle" aria-label="Switch to English" aria-pressed="false">
+    <span class="lang-option" data-lang="id">ID</span>
+    <span class="lang-option" data-lang="en">EN</span>
+    <span class="lang-slider" aria-hidden="true"></span>
+  </button>
 </nav>
 
 <header class="masthead">
   <img class="game-logo" src="images/Crown%20Chaos%20%20Logo.png" alt="Logo Crown Chaos">
   <div class="hero-copy">
-    <p class="eyebrow">Buku Panduan Resmi</p>
-    <p class="edition">Pedoman &amp; Peraturan Meja</p>
+    <p class="eyebrow" data-id="Buku Panduan Resmi" data-en="Official Guidebook">Buku Panduan Resmi</p>
+    <p class="edition" data-id-html="Pedoman &amp; Peraturan Meja" data-en-html="Tabletop Guide &amp; Rules">Pedoman &amp; Peraturan Meja</p>
     <ul class="factline">
-      <li>2&ndash;4 pemain</li>
-      <li>Modal awal 100 Koin</li>
-      <li>24 kartu action &middot; 45 tantangan</li>
-      <li>30&ndash;45 menit</li>
+      <li data-id-html="2&ndash;4 pemain" data-en-html="2&ndash;4 players">2&ndash;4 pemain</li>
+      <li data-id="Modal awal 100 Koin" data-en="Starting capital: 100 Coins">Modal awal 100 Koin</li>
+      <li data-id-html="24 kartu action &middot; 45 tantangan" data-en-html="24 action cards &middot; 45 challenges">24 kartu action &middot; 45 tantangan</li>
+      <li data-id-html="30&ndash;45 menit" data-en-html="30&ndash;45 minutes">30&ndash;45 menit</li>
     </ul>
-    <a class="back-link" href="index.html">&larr; Kembali ke permainan</a>
+    <a class="back-link" href="index.html" data-id-html="&larr; Kembali ke permainan" data-en-html="&larr; Back to game">&larr; Kembali ke permainan</a>
   </div>
 
     <div class="search-wrap" role="search">
-      <label class="search-label" for="ruleSearch">Cari di buku pedoman</label>
+      <label class="search-label" for="ruleSearch" data-id="Cari di buku pedoman" data-en="Search the guidebook">Cari di buku pedoman</label>
       <div class="search-field">
         <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="10.5" cy="10.5" r="5.5"/>
           <path d="M15 15l4.5 4.5"/>
         </svg>
-        <input id="ruleSearch" class="search-input" type="search" placeholder="Cari kartu, petak, atau aturan..." autocomplete="off" spellcheck="false">
-        <button type="button" class="search-clear" id="searchClear" aria-label="Hapus pencarian" hidden>
+        <input id="ruleSearch" class="search-input" type="search" placeholder="Cari kartu, petak, atau aturan..." autocomplete="off" spellcheck="false" data-id-placeholder="Cari kartu, petak, atau aturan..." data-en-placeholder="Search cards, tiles, or rules...">
+        <button type="button" class="search-clear" id="searchClear" aria-label="Hapus pencarian" hidden data-id-aria-label="Hapus pencarian" data-en-aria-label="Clear search">
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <path d="M6 6l12 12M18 6l-12 12"/>
           </svg>
@@ -67,135 +74,144 @@
     </div>
   </header>
 
-<nav class="toc" aria-label="Daftar isi">
+<nav class="toc" aria-label="Daftar isi" data-id-aria-label="Daftar isi" data-en-aria-label="Table of contents">
   <ol>
-    <li><a href="#tentang">Tentang permainan</a></li>
-    <li><a href="#aturan">Aturan dasar</a></li>
-    <li><a href="#petak">Jenis petak</a></li>
-    <li><a href="#zone">Zone &amp; sewa</a></li>
-    <li>Pemenang adalah pemain dengan kekayaan bersih tertinggi: total Koin ditambah nilai rumah dan aset, dikurangi seluruh utang. Jika seri, pemilik rumah terbanyak menang.</li>
-    </ol>
+    <li><a href="#tentang" data-id="Tentang permainan" data-en="About the game">Tentang permainan</a></li>
+    <li><a href="#aturan" data-id="Aturan dasar" data-en="Basic rules">Aturan dasar</a></li>
+    <li><a href="#petak" data-id="Jenis petak" data-en="Tile types">Jenis petak</a></li>
+    <li><a href="#zone" data-id-html="Zone &amp; sewa" data-en-html="Zones &amp; rent">Zone &amp; sewa</a></li>
+    <li><a href="#akhir" data-id="Menang &amp; saran bermain" data-en="Winning &amp; tips">Menang &amp; saran bermain</a></li>
+  </ol>
 </nav>
 
 <main class="book">
 
   <section id="tentang">
-    <h2>Tentang permainan</h2>
-    <p>Crown Chaos adalah permainan papan strategi dan keberuntungan bertema kerajaan dan chaos. Kamu mengelola Koin, memutar spinner, membeli rumah, dan memakai kartu di momen yang tepat &mdash; semua demi menjadi pemain dengan kekayaan tertinggi di akhir permainan.</p>
-    <blockquote>Setiap petak adalah cerita. Setiap putaran spinner adalah takdir.</blockquote>
-    <h3>Komponen di dalam kotak</h3>
+    <h2 data-id="Tentang permainan" data-en="About the game">Tentang permainan</h2>
+    <p data-id-html="Crown Chaos adalah permainan papan strategi dan keberuntungan bertema kerajaan dan chaos. Kamu mengelola Koin, memutar spinner, membeli rumah, dan memakai kartu di momen yang tepat &mdash; semua demi menjadi pemain dengan kekayaan tertinggi di akhir permainan." data-en-html="Crown Chaos is a strategy-and-luck board game with a royal chaos theme. You manage Coins, spin the wheel, buy houses, and play cards at the right moment &mdash; all to become the player with the highest wealth at the end of the game.">Crown Chaos adalah permainan papan strategi dan keberuntungan bertema kerajaan dan chaos. Kamu mengelola Koin, memutar spinner, membeli rumah, dan memakai kartu di momen yang tepat &mdash; semua demi menjadi pemain dengan kekayaan tertinggi di akhir permainan.</p>
+    <blockquote data-id="Setiap petak adalah cerita. Setiap putaran spinner adalah takdir." data-en="Every tile is a story. Every spin is fate.">Setiap petak adalah cerita. Setiap putaran spinner adalah takdir.</blockquote>
+    <h3 data-id="Komponen di dalam kotak" data-en="What's in the box">Komponen di dalam kotak</h3>
     <div class="komponen-box-grid">
       <div class="komponen-card">
-        <img src="images/Artboard 4.jpg" alt="Papan Game" class="komponen-img">
-        <span class="komponen-title">Papan Game</span>
-        <p class="komponen-text">Arena utama tempat petualangan dan pergerakan karakter berlangsung.</p>
+        <img src="images/papan.jpg" alt="Papan Game" class="komponen-img">
+        <span class="komponen-title" data-id="Papan Game" data-en="Game Board">Papan Game</span>
+        <p class="komponen-text" data-id="Arena utama tempat petualangan dan pergerakan karakter berlangsung." data-en="The main arena where characters move and the adventure unfolds.">Arena utama tempat petualangan dan pergerakan karakter berlangsung.</p>
       </div>
       <div class="komponen-card">
         <img src="images/pion.png" alt="Pion & Token" class="komponen-img">
-        <span class="komponen-title">Pion &amp; Token</span>
-        <p class="komponen-text">Penanda posisi dan identitas setiap pemain di papan permainan.</p>
+        <span class="komponen-title" data-id-html="Pion &amp; Token" data-en-html="Pawns &amp; Tokens">Pion &amp; Token</span>
+        <p class="komponen-text" data-id="Penanda posisi dan identitas setiap pemain di papan permainan." data-en="Markers for each player's position and identity on the board.">Penanda posisi dan identitas setiap pemain di papan permainan.</p>
       </div>
       <div class="komponen-card">
         <img src="images/kartu action.png" alt="Kartu Action" class="komponen-img">
-        <span class="komponen-title">Kartu Action</span>
-        <p class="komponen-text">Berisi kejadian tak terduga yang wajib dijalankan saat mendarat di petak tanda seru abu-abu.</p>
+        <span class="komponen-title" data-id="Kartu Action" data-en="Action Cards">Kartu Action</span>
+        <p class="komponen-text" data-id="Berisi kejadian tak terduga yang wajib dijalankan saat mendarat di petak tanda seru abu-abu." data-en="Unexpected events you must resolve when landing on a grey exclamation tile.">Berisi kejadian tak terduga yang wajib dijalankan saat mendarat di petak tanda seru abu-abu.</p>
       </div>
       <div class="komponen-card">
         <img src="images/kartu challenge.png" alt="Kartu Challenge" class="komponen-img">
-        <span class="komponen-title">Kartu Challenge</span>
-        <p class="komponen-text">Tantangan khusus yang ditarik saat pemain mendarat di petak tanda seru kuning.</p>
+        <span class="komponen-title" data-id="Kartu Challenge" data-en="Challenge Cards">Kartu Challenge</span>
+        <p class="komponen-text" data-id="Tantangan khusus yang ditarik saat pemain mendarat di petak tanda seru kuning." data-en="Special challenges drawn when a player lands on a yellow exclamation tile.">Tantangan khusus yang ditarik saat pemain mendarat di petak tanda seru kuning.</p>
       </div>
       <div class="komponen-card">
         <img src="images/kartu battle.png" alt="Kartu Battle" class="komponen-img">
-        <span class="komponen-title">Kartu Battle</span>
-        <p class="komponen-text">Digunakan untuk menyerang atau bertahan saat terjadi duel di petak Battle.</p>
+        <span class="komponen-title" data-id="Kartu Battle" data-en="Battle Cards">Kartu Battle</span>
+        <p class="komponen-text" data-id="Digunakan untuk menyerang atau bertahan saat terjadi duel di petak Battle." data-en="Used to attack or defend during a duel on a Battle tile.">Digunakan untuk menyerang atau bertahan saat terjadi duel di petak Battle.</p>
       </div>
       <div class="komponen-card">
-        <img src="images/kartu wilayah.png" alt="Kartu Zone" class="komponen-img">
-        <span class="komponen-title">Kartu Zone</span>
-        <p class="komponen-text">Menandakan kepemilikan wilayah serta rincian harga beli dan sewa rumah.</p>
+        <img src="images/kartu zone.png" alt="Kartu Zone" class="komponen-img">
+        <span class="komponen-title" data-id="Kartu Zone" data-en="Zone Cards">Kartu Zone</span>
+        <p class="komponen-text" data-id="Menandakan kepemilikan wilayah serta rincian harga beli dan sewa rumah." data-en="Shows property ownership and the buy/rent details for a house.">Menandakan kepemilikan wilayah serta rincian harga beli dan sewa rumah.</p>
       </div>
       <div class="komponen-card">
         <img src="images/token%20karakter.png" alt="Karakter Mana" class="komponen-img">
-        <span class="komponen-title">Karakter Mana</span>
-        <p class="komponen-text">Identitas atau penanda untuk melacak status pada Kartu Mana milik pemain.</p>
+        <span class="komponen-title" data-id="Karakter Mana" data-en="Mana Character">Karakter Mana</span>
+        <p class="komponen-text" data-id="Identitas atau penanda untuk melacak status pada Kartu Mana milik pemain." data-en="A marker used to track a player's Mana Card status.">Identitas atau penanda untuk melacak status pada Kartu Mana milik pemain.</p>
       </div>
       <div class="komponen-card">
         <img src="images/kartu mana.png" alt="Kartu Mana" class="komponen-img">
-        <span class="komponen-title">Kartu Mana</span>
-        <p class="komponen-text">Penanda kapasitas energi pemain untuk menahan serangan atau efek tertentu.</p>
+        <span class="komponen-title" data-id="Kartu Mana" data-en="Mana Card">Kartu Mana</span>
+        <p class="komponen-text" data-id="Penanda kapasitas energi pemain untuk menahan serangan atau efek tertentu." data-en="Tracks a player's energy capacity to withstand certain attacks or effects.">Penanda kapasitas energi pemain untuk menahan serangan atau efek tertentu.</p>
       </div>
       <div class="komponen-card">
         <img src="images/slot kartu.png" alt="Slot Kartu" class="komponen-img">
-        <span class="komponen-title">Slot Kartu</span>
-        <p class="komponen-text">Tempat meletakkan tumpukan kartu Action, Challenge, dan Battle agar area permainan tetap rapi.</p>
+        <span class="komponen-title" data-id="Slot Kartu" data-en="Card Tray">Slot Kartu</span>
+        <p class="komponen-text" data-id="Tempat meletakkan tumpukan kartu Action, Challenge, dan Battle agar area permainan tetap rapi." data-en="Holds the Action, Challenge, and Battle decks to keep the play area tidy.">Tempat meletakkan tumpukan kartu Action, Challenge, dan Battle agar area permainan tetap rapi.</p>
       </div>
       <div class="komponen-card">
         <img src="images/slot koin.png" alt="Slot Koin" class="komponen-img">
-        <span class="komponen-title">Slot Koin</span>
-        <p class="komponen-text">Wadah khusus untuk memisahkan berbagai pecahan koin permainan.</p>
+        <span class="komponen-title" data-id="Slot Koin" data-en="Coin Tray">Slot Koin</span>
+        <p class="komponen-text" data-id="Wadah khusus untuk memisahkan berbagai pecahan koin permainan." data-en="A tray for sorting the different coin denominations.">Wadah khusus untuk memisahkan berbagai pecahan koin permainan.</p>
       </div>
       <div class="komponen-card">
         <img src="images/desain koin.png" alt="Koin" class="komponen-img">
-        <span class="komponen-title">Koin</span>
-        <p class="komponen-text">Mata uang utama untuk transaksi, beli properti, dan membayar sewa.</p>
+        <span class="komponen-title" data-id="Koin" data-en="Coins">Koin</span>
+        <p class="komponen-text" data-id="Mata uang utama untuk transaksi, beli properti, dan membayar sewa." data-en="The main currency for transactions, buying properties, and paying rent.">Mata uang utama untuk transaksi, beli properti, dan membayar sewa.</p>
       </div>
     </div>
   </section>
 
   <section id="aturan">
-    <h2>Aturan dasar</h2>
+    <h2 data-id="Aturan dasar" data-en="Basic rules">Aturan dasar</h2>
 
     <article>
-      <h3>Peraturan umum</h3>
+      <h3 data-id="Peraturan umum" data-en="General rules">Peraturan umum</h3>
       <ol>
-        <li>Dimainkan 2&ndash;4 pemain, masing-masing memakai 1 pion karakter.</li>
-        <li>Modal awal: 100 Koin.</li>
-        <li>Mulai dari petak START dan bergerak searah jarum jam.</li>
-        <li>Semua transaksi melewati Menteri Keuangan.</li>
+        <li data-id-html="Dimainkan 2&ndash;4 pemain, masing-masing memakai 1 pion karakter." data-en-html="Played by 2&ndash;4 players, each using 1 character pawn.">Dimainkan 2&ndash;4 pemain, masing-masing memakai 1 pion karakter.</li>
+        <li data-id="Modal awal: 100 Koin." data-en="Starting capital: 100 Coins.">Modal awal: 100 Koin.</li>
+        <li data-id="Mulai dari petak START dan bergerak searah jarum jam." data-en="Start from the START tile and move clockwise.">Mulai dari petak START dan bergerak searah jarum jam.</li>
+        <li data-id="Semua transaksi melewati Menteri Keuangan." data-en="All transactions go through the Finance Minister.">Semua transaksi melewati Menteri Keuangan.</li>
       </ol>
     </article>
 
     <article>
-      <h3>Peraturan spinner</h3>
+      <h3 data-id="Peraturan spinner" data-en="Spinner rules">Peraturan spinner</h3>
       <ol>
-        <li>Wajib diputar di awal giliran. Angka (1&ndash;10) = jumlah langkah pion.</li>
-        <li>Warna merah dan hitam menentukan harga beli/jual Zone.</li>
-        <li>Spinner juga dipakai untuk efek kartu Action dan Challenge.</li>
-        <li>Pemain yang kalah battle mundur sebanyak angka spin.</li>
+        <li data-id-html="Wajib diputar di awal giliran. Angka (1&ndash;10) = jumlah langkah pion." data-en-html="Must be spun at the start of each turn. The number (1&ndash;10) = how many steps to move.">Wajib diputar di awal giliran. Angka (1&ndash;10) = jumlah langkah pion.</li>
+        <li data-id="Warna merah dan hitam menentukan harga beli/jual Zone." data-en="Red and black determine the buy/sell price of a Zone.">Warna merah dan hitam menentukan harga beli/jual Zone.</li>
+        <li data-id="Spinner juga dipakai untuk efek kartu Action dan Challenge." data-en="The spinner is also used for Action and Challenge card effects.">Spinner juga dipakai untuk efek kartu Action dan Challenge.</li>
       </ol>
     </article>
 
     <article>
-      <h3>Peraturan pergerakan</h3>
+      <h3 data-id="Peraturan pergerakan" data-en="Movement rules">Peraturan pergerakan</h3>
       <ol>
-        <li>Pemain bergerak sesuai angka spinner, lalu wajib menjalankan instruksi petak tempat berhenti.</li>
-        <li>Giliran berpindah setelah seluruh instruksi selesai.</li>
-        <li>Pemain yang kehabisan Koin dinyatakan bangkrut dan tereliminasi.</li>
-        <li> Jika Kamu mendarat di Petak Spinner, efek petak setelahnya tidak berlaku.</li>
+        <li data-id="Pemain bergerak sesuai angka spinner, lalu wajib menjalankan instruksi petak tempat berhenti." data-en="Move according to the spinner number, then carry out the instruction of the tile you land on.">Pemain bergerak sesuai angka spinner, lalu wajib menjalankan instruksi petak tempat berhenti.</li>
+        <li data-id="Giliran berpindah setelah seluruh instruksi selesai." data-en="The turn passes after all instructions are completed.">Giliran berpindah setelah seluruh instruksi selesai.</li>
+        <li data-id="Pemain yang kehabisan Koin dinyatakan bangkrut dan tereliminasi." data-en="A player who runs out of Coins is declared bankrupt and eliminated.">Pemain yang kehabisan Koin dinyatakan bangkrut dan tereliminasi.</li>
+        <li data-id="Jika kamu mendarat di Petak Spinner, efek petak setelahnya tidak berlaku." data-en="If you land on a Spinner tile, the next tile's effect does not apply.">Jika kamu mendarat di Petak Spinner, efek petak setelahnya tidak berlaku.</li>
+      </ol>
+    </article>
+
+    <article>
+      <h3 data-id="Peraturan battle" data-en="Battle rules">Peraturan battle</h3>
+      <ol>
+        <li data-id="Pilih satu pemain lain sebagai lawan." data-en="Choose another player as your opponent.">Pilih satu pemain lain sebagai lawan.</li>
+        <li data-id="Ambil 4 kartu dari tumpukan Battle." data-en="Draw 4 cards from the Battle deck.">Ambil 4 kartu dari tumpukan Battle.</li>
+        <li data-id="Mainkan kartu yang ada di tangan. Jika kartu sudah habis, ambil 2 kartu lagi dari tumpukan, lalu lanjutkan battle sampai salah satu pemain kalah." data-en="Play the cards in your hand. If you run out of cards, draw 2 more from the deck and continue the battle until one player loses.">Mainkan kartu yang ada di tangan. Jika kartu sudah habis, ambil 2 kartu lagi dari tumpukan, lalu lanjutkan battle sampai salah satu pemain kalah.</li>
+        <li data-id="Pemain yang kalah harus memutar spinner, lalu mundur sesuai angka yang didapat." data-en="The losing player must spin the spinner, then move backward by the number rolled.">Pemain yang kalah harus memutar spinner, lalu mundur sesuai angka yang didapat.</li>
       </ol>
     </article>
   </section>
 
   <section id="setup">
-    <h2>Setup permainan</h2>
+    <h2 data-id="Setup permainan" data-en="Game setup">Setup permainan</h2>
     <figure class="setup-video">
       <div class="setup-video-frame">
         <video controls playsinline preload="metadata">
           <source src="video/Panduan%20Setup.mp4" type="video/mp4">
-          Browser kamu tidak mendukung pemutar video.
+          <span data-id="Browser kamu tidak mendukung pemutar video." data-en="Your browser does not support video playback.">Browser kamu tidak mendukung pemutar video.</span>
         </video>
       </div>
       <figcaption>
-        <span class="setup-name">Panduan Setup</span>
-        <span class="setup-desc">Tonton cara menyiapkan komponen sebelum bermain.</span>
+        <span class="setup-name" data-id="Panduan Setup" data-en="Setup Guide">Panduan Setup</span>
+        <span class="setup-desc" data-id="Tonton cara menyiapkan komponen sebelum bermain." data-en="Watch how to set up the components before playing.">Tonton cara menyiapkan komponen sebelum bermain.</span>
       </figcaption>
     </figure>
   </section>
 
   <section id="petak">
-    <h2>Jenis petak</h2>
-    <p>Papan memiliki enam jenis petak. Kenali ikonnya agar kamu tahu tindakan apa yang harus dilakukan saat pion berhenti.</p>
+    <h2 data-id="Jenis petak" data-en="Tile types">Jenis petak</h2>
+    <p data-id="Papan memiliki enam jenis petak. Kenali ikonnya agar kamu tahu tindakan apa yang harus dilakukan saat pion berhenti." data-en="The board has six tile types. Learn their icons so you know what to do when your pawn lands.">Papan memiliki enam jenis petak. Kenali ikonnya agar kamu tahu tindakan apa yang harus dilakukan saat pion berhenti.</p>
 
     <div class="petak-grid">
       <article class="petak petak-gold">
@@ -203,10 +219,10 @@
           <span class="petak-icon petak-icon-treasure" aria-hidden="true"></span>
           <div>
             <h3>Treasure</h3>
-            <p class="tag">+ Koin</p>
+            <p class="tag" data-id="+ Koin" data-en="+ Coins">+ Koin</p>
           </div>
         </div>
-        <p>Kamu menerima koin dari Menteri sebesar angka hasil spin.</p>
+        <p data-id="Kamu menerima koin dari Menteri sebesar angka hasil spin." data-en="You receive coins from the Minister equal to your spin number.">Kamu menerima koin dari Menteri sebesar angka hasil spin.</p>
       </article>
 
       <article class="petak petak-red">
@@ -214,10 +230,10 @@
           <span class="petak-icon petak-icon-battle" aria-hidden="true"></span>
           <div>
             <h3>Battle</h3>
-            <p class="tag">Serang</p>
+            <p class="tag" data-id="Serang" data-en="Attack">Serang</p>
           </div>
         </div>
-        <p>Pilih satu lawan, ambil 2 kartu dari tumpukan kartu Battle-mu, lalu jalankan.</p>
+        <p data-id="Pilih satu lawan untuk duel kartu Battle; pemain yang kalah mundur sesuai hasil spinner." data-en="Pick an opponent for a Battle card duel; the loser moves back by the spinner result.">Pilih satu lawan untuk duel kartu Battle; pemain yang kalah mundur sesuai hasil spinner.</p>
       </article>
 
       <article class="petak petak-purple">
@@ -225,10 +241,10 @@
           <span class="petak-icon petak-icon-zone" aria-hidden="true"></span>
           <div>
             <h3>Zone</h3>
-            <p class="tag">Beli / Sewa</p>
+            <p class="tag" data-id="Beli / Sewa" data-en="Buy / Rent">Beli / Sewa</p>
           </div>
         </div>
-        <p>Beli Zone kosong atau bayar sewa saat berhenti di Zone pemain lain.</p>
+        <p data-id="Beli Zone kosong atau bayar sewa saat berhenti di Zone pemain lain." data-en="Buy an empty Zone or pay rent when you land on another player's Zone.">Beli Zone kosong atau bayar sewa saat berhenti di Zone pemain lain.</p>
       </article>
 
       <article class="petak petak-card">
@@ -236,10 +252,10 @@
           <span class="petak-icon petak-icon-action" aria-hidden="true"></span>
           <div>
             <h3>Action</h3>
-            <p class="tag">Ambil kartu</p>
+            <p class="tag" data-id="Ambil kartu" data-en="Draw a card">Ambil kartu</p>
           </div>
         </div>
-        <p>Ambil satu Kartu Action dan jalankan efeknya sebelum giliran berpindah.</p>
+        <p data-id="Ambil satu Kartu Action dan jalankan efeknya sebelum giliran berpindah." data-en="Draw one Action Card and resolve its effect before the turn passes.">Ambil satu Kartu Action dan jalankan efeknya sebelum giliran berpindah.</p>
       </article>
 
       <article class="petak petak-dark">
@@ -247,10 +263,10 @@
           <span class="petak-icon petak-icon-challenge" aria-hidden="true"></span>
           <div>
             <h3>Challenge</h3>
-            <p class="tag">Tantangan</p>
+            <p class="tag" data-id="Tantangan" data-en="Challenge">Tantangan</p>
           </div>
         </div>
-        <p>Ambil satu Kartu Challenge dan selesaikan tantangannya sesuai instruksi.</p>
+        <p data-id="Ambil satu Kartu Challenge dan selesaikan tantangannya sesuai instruksi." data-en="Draw one Challenge Card and complete its challenge as instructed.">Ambil satu Kartu Challenge dan selesaikan tantangannya sesuai instruksi.</p>
       </article>
 
       <article class="petak petak-teal">
@@ -258,60 +274,61 @@
           <span class="petak-icon petak-icon-spinner" aria-hidden="true"></span>
           <div>
             <h3>Spinner</h3>
-            <p class="tag">Putar lagi</p>
+            <p class="tag" data-id="Putar lagi" data-en="Spin again">Putar lagi</p>
           </div>
         </div>
-        <p>Putar spinner untuk menentukan efek atau langkah tambahan sesuai aturan petak.</p>
+        <p data-id="Putar spinner. Jika kamu mendarat di petak ini, efek petak setelahnya tidak berlaku." data-en="Spin the spinner. If you land on this tile, the next tile's effect does not apply.">Putar spinner. Jika kamu mendarat di petak ini, efek petak setelahnya tidak berlaku.</p>
       </article>
     </div>
   </section>
 
   <section id="zone">
-    <h2><img class="heading-icon" src="images/Petak_Lingkaran_9_Desain_Terpisah/05_kastil.png" alt="" aria-hidden="true">Zone &amp; sewa</h2>
+    <h2><img class="heading-icon" src="images/Petak_Lingkaran_9_Desain_Terpisah/05_kastil.png" alt="" aria-hidden="true"><span data-id-html="Zone &amp; sewa" data-en-html="Zones &amp; rent">Zone &amp; sewa</span></h2>
     <div class="zone-intro">
-      <p>Untuk membeli, kamu harus berhenti tepat di petak Zone yang belum dimiliki, lalu memutar spinner: warna merah memakai harga merah, warna hitam memakai harga hitam. Tidak boleh membeli jika koin tidak cukup.</p>
+      <p data-id="Untuk membeli, kamu harus berhenti tepat di petak Zone yang belum dimiliki, lalu memutar spinner: warna merah memakai harga merah, warna hitam memakai harga hitam. Tidak boleh membeli jika koin tidak cukup." data-en="To buy, you must land exactly on an unowned Zone tile, then spin the spinner: red uses the red price, black uses the black price. You cannot buy if you don't have enough coins.">Untuk membeli, kamu harus berhenti tepat di petak Zone yang belum dimiliki, lalu memutar spinner: warna merah memakai harga merah, warna hitam memakai harga hitam. Tidak boleh membeli jika koin tidak cukup.</p>
       <figure class="zone-card-image">
         <img src="images/kartu wilayah detail.png" alt="Contoh Kartu Zone" loading="lazy">
       </figure>
     </div>
     <div class="table-wrap"><table>
       <thead>
-        <tr><th scope="col">Rumah</th><th scope="col">Harga beli (merah / hitam)</th><th scope="col">Harga jual (merah / hitam)</th><th scope="col">Sewa</th></tr>
+        <tr><th scope="col" data-id="Rumah" data-en="House">Rumah</th><th scope="col" data-id="Harga beli (merah / hitam)" data-en="Buy price (red / black)">Harga beli (merah / hitam)</th><th scope="col" data-id="Harga jual (merah / hitam)" data-en="Sell price (red / black)">Harga jual (merah / hitam)</th><th scope="col" data-id="Sewa" data-en="Rent">Sewa</th></tr>
       </thead>
       <tbody>
-        <tr><td>Pondok Perkampungan <span class="tier">Tier 1 &mdash; Subur Vale</span></td><td>15 / 20 Koin</td><td>30 / 45 Koin</td><td>10 Koin</td></tr>
-        <tr><td>Rumah Batu Gothic <span class="tier">Tier 2 &mdash; Benteng Lembah Berkabut</span></td><td>20 / 25 Koin</td><td>35 / 50 Koin</td><td>15 Koin</td></tr>
+        <tr><td data-id-html="Pondok Perkampungan <span class=&quot;tier&quot;>Tier 1 &mdash; Subur Vale</span>" data-en-html="Village Cottage <span class=&quot;tier&quot;>Tier 1 &mdash; Subur Vale</span>">Pondok Perkampungan <span class="tier">Tier 1 &mdash; Subur Vale</span></td><td data-id="15 / 20 Koin" data-en="15 / 20 Coins">15 / 20 Koin</td><td data-id="30 / 45 Koin" data-en="30 / 45 Coins">30 / 45 Koin</td><td data-id="10 Koin" data-en="10 Coins">10 Koin</td></tr>
+        <tr><td data-id-html="Rumah Batu Gothic <span class=&quot;tier&quot;>Tier 2 &mdash; Benteng Lembah Berkabut</span>" data-en-html="Gothic Stone House <span class=&quot;tier&quot;>Tier 2 &mdash; Misty Valley Fortress</span>">Rumah Batu Gothic <span class="tier">Tier 2 &mdash; Benteng Lembah Berkabut</span></td><td data-id="20 / 25 Koin" data-en="20 / 25 Coins">20 / 25 Koin</td><td data-id="35 / 50 Koin" data-en="35 / 50 Coins">35 / 50 Koin</td><td data-id="15 Koin" data-en="15 Coins">15 Koin</td></tr>
       </tbody>
     </table></div>
   </section>
 
   <section id="akhir">
-    <h2>Menang &amp; saran bermain</h2>
+    <h2 data-id-html="Menang &amp; saran bermain" data-en-html="Winning &amp; tips">Menang &amp; saran bermain</h2>
     <article>
-      <h3>Perhitungan akhir</h3>
-      <p>Pemenang adalah pemain dengan kekayaan bersih tertinggi: total Koin ditambah nilai rumah dan aset, dikurangi seluruh utang. Jika seri, pemilik rumah terbanyak menang.</p>
+      <h3 data-id="Perhitungan akhir" data-en="Final scoring">Perhitungan akhir</h3>
+      <p data-id="Pemenang adalah pemain dengan kekayaan bersih tertinggi: total Koin ditambah nilai rumah dan aset, dikurangi seluruh utang. Jika seri, pemilik rumah terbanyak menang." data-en="The winner is the player with the highest net worth: total Coins plus the value of houses and assets, minus all debts. If tied, the player with the most houses wins.">Pemenang adalah pemain dengan kekayaan bersih tertinggi: total Koin ditambah nilai rumah dan aset, dikurangi seluruh utang. Jika seri, pemilik rumah terbanyak menang.</p>
     </article>
     <article>
-      <h3>Saran dari sang Menteri</h3>
+      <h3 data-id="Saran dari sang Menteri" data-en="Advice from the Minister">Saran dari sang Menteri</h3>
       <ul>
-        <li><strong>Kelola koin.</strong> Sisihkan modal untuk sewa mendadak; jangan habiskan seluruh koin dalam satu ronde pembelian.</li>
-        <li><strong>Investasi Zone.</strong> Pondok lebih murah, Batu Gothic sewanya lebih tinggi. Campur tipe rumah agar pendapatan stabil.</li>
-        <li><strong>Kartu adalah senjata.</strong> Simpan kartu Battle untuk momen krusial &mdash; serangan besar bisa membalik keadaan.</li>
+        <li data-id-html="<strong>Kelola koin.</strong> Sisihkan modal untuk sewa mendadak; jangan habiskan seluruh koin dalam satu ronde pembelian." data-en-html="<strong>Manage your coins.</strong> Set aside funds for surprise rent; don't spend all your coins in a single buying round."><strong>Kelola koin.</strong> Sisihkan modal untuk sewa mendadak; jangan habiskan seluruh koin dalam satu ronde pembelian.</li>
+        <li data-id-html="<strong>Investasi Zone.</strong> Pondok lebih murah, Batu Gothic sewanya lebih tinggi. Campur tipe rumah agar pendapatan stabil." data-en-html="<strong>Invest in Zones.</strong> Cottages are cheaper, Gothic Stone Houses earn higher rent. Mix house types to keep income steady."><strong>Investasi Zone.</strong> Pondok lebih murah, Batu Gothic sewanya lebih tinggi. Campur tipe rumah agar pendapatan stabil.</li>
+        <li data-id-html="<strong>Kartu adalah senjata.</strong> Simpan kartu Battle untuk momen krusial &mdash; serangan besar bisa membalik keadaan." data-en-html="<strong>Cards are weapons.</strong> Save Battle cards for crucial moments &mdash; a big attack can turn the game around."><strong>Kartu adalah senjata.</strong> Simpan kartu Battle untuk momen krusial &mdash; serangan besar bisa membalik keadaan.</li>
       </ul>
     </article>
-    <p class="closing">Selamat menjelajah, calon Raja Crown Chaos!</p>
+    <p class="closing" data-id="Selamat menjelajah, calon Raja Crown Chaos!" data-en="Happy adventuring, future ruler of Crown Chaos!">Selamat menjelajah, calon Raja Crown Chaos!</p>
   </section>
 
 </main>
 
 <footer class="colophon">
   <p>~ Crown Chaos ~</p>
-  <p>Terima kasih &middot; Selamat bermain &middot; Edisi Meja</p>
+  <p data-id-html="Terima kasih &middot; Selamat bermain &middot; Edisi Meja" data-en-html="Thank you &middot; Have fun &middot; Tabletop Edition">Terima kasih &middot; Selamat bermain &middot; Edisi Meja</p>
 </footer>
 
   <audio id="bgm" src="audio/backsound.mp3" loop preload="auto"></audio>
   <button type="button" class="bgm-toggle" id="bgmToggle" aria-pressed="true" aria-label="Matikan musik latar">Musik</button>
 
+  <script src="lang.js"></script>
   <script src="bgm.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
@@ -432,8 +449,15 @@
     var emptyMsg = document.createElement('p');
     emptyMsg.className = 'search-empty';
     emptyMsg.hidden = true;
-    emptyMsg.innerHTML = '<strong>Tidak ada hasil</strong>Coba kata lain, misalnya "battle", "sewa", atau "naga".';
+    function setEmptyMsg() {
+      var en = (localStorage.getItem('site-lang') === 'en');
+      emptyMsg.innerHTML = en
+        ? '<strong>No results</strong>Try another word, such as "battle", "rent", or "dragon".'
+        : '<strong>Tidak ada hasil</strong>Coba kata lain, misalnya "battle", "sewa", atau "naga".';
+    }
+    setEmptyMsg();
     book.parentNode.insertBefore(emptyMsg, book);
+    document.addEventListener('langchange', function () { setEmptyMsg(); applySearch(false); });
 
     function normalize(text) {
       return (text || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
@@ -445,10 +469,22 @@
       ));
     }
 
-    function applySearch() {
+    function scrollToTarget(el) {
+      if (!el) return;
+      var offset = 132;
+      if (window.__lenis) {
+        window.__lenis.scrollTo(el, { offset: -offset });
+      } else {
+        var top = el.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top: Math.max(0, top), behavior: smooth });
+      }
+    }
+
+    function applySearch(shouldScroll) {
       var raw = searchInput.value;
       var query = normalize(raw);
       searchClear.hidden = raw.length === 0;
+      var firstMatch = null;
 
       sections.forEach(function (section) {
         if (!section) return;
@@ -460,12 +496,16 @@
           var match = !query || normalize(item.textContent).indexOf(query) !== -1;
           var show = !query || match;
           item.hidden = !show;
-          if (show) visibleCount++;
+          if (show) {
+            visibleCount++;
+            if (query && match && !firstMatch) firstMatch = item;
+          }
         });
 
         var hasItems = items.length > 0;
         var showSection = !query || (hasItems ? visibleCount > 0 : sectionMatch);
         section.hidden = !showSection;
+        if (query && showSection && !firstMatch) firstMatch = section;
 
         var tocLink = tocLinks.find(function (a) { return a.getAttribute('href') === '#' + section.id; });
         if (tocLink) tocLink.parentElement.hidden = !showSection;
@@ -493,29 +533,41 @@
       toc.hidden = query && visibleSections.length === 0;
       emptyMsg.hidden = !(query && visibleSections.length === 0);
 
+      var en = (localStorage.getItem('site-lang') === 'en');
       if (!query) {
         searchStatus.textContent = '';
       } else if (visibleSections.length === 0) {
-        searchStatus.textContent = 'Tidak ada bagian yang cocok dengan "' + raw.trim() + '".';
+        searchStatus.textContent = en
+          ? 'No sections matched "' + raw.trim() + '".'
+          : 'Tidak ada bagian yang cocok dengan "' + raw.trim() + '".';
       } else {
-        var label = visibleSections.length === 1 ? 'bagian' : 'bagian';
-        searchStatus.textContent = visibleSections.length + ' ' + label + ' ditemukan.';
+        var label = en ? (visibleSections.length === 1 ? 'section' : 'sections') : 'bagian';
+        searchStatus.textContent = en
+          ? (visibleSections.length + ' ' + label + ' found.')
+          : (visibleSections.length + ' ' + label + ' ditemukan.');
       }
 
       update();
+      if (shouldScroll && query && firstMatch) scrollToTarget(firstMatch);
     }
 
-    searchInput.addEventListener('input', applySearch);
+    searchInput.addEventListener('input', function () {
+      applySearch(searchInput.value.trim().length >= 2);
+    });
+    searchInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        applySearch(true);
+      }
+      if (e.key === 'Escape' && searchInput.value) {
+        searchInput.value = '';
+        applySearch(false);
+      }
+    });
     searchClear.addEventListener('click', function () {
       searchInput.value = '';
       searchInput.focus();
-      applySearch();
-    });
-    searchInput.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && searchInput.value) {
-        searchInput.value = '';
-        applySearch();
-      }
+      applySearch(false);
     });
 
     update();

@@ -5,19 +5,28 @@
   const btn = document.getElementById('bgmToggle');
   if (!audio || !btn) return;
 
-  const iconOn = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Musik</span>';
-  const iconOff = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M22 9l-6 6"/><path d="M16 9l6 6"/></svg><span>Mati</span>';
+  const lang = () => (localStorage.getItem('site-lang') === 'en' ? 'en' : 'id');
+  const labels = {
+    id: { on: 'Musik', off: 'Mati', turnOn: 'Nyalakan musik latar', turnOff: 'Matikan musik latar' },
+    en: { on: 'Music', off: 'Off', turnOn: 'Turn on background music', turnOff: 'Turn off background music' }
+  };
+
+  const iconOn = (label) => '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>' + label + '</span>';
+  const iconOff = (label) => '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M22 9l-6 6"/><path d="M16 9l6 6"/></svg><span>' + label + '</span>';
 
   let muted = localStorage.getItem(MUTE_KEY) === '1';
   audio.volume = 0.35;
 
   function render() {
+    const t = labels[lang()] || labels.id;
     audio.muted = muted;
-    btn.innerHTML = muted ? iconOff : iconOn;
+    btn.innerHTML = muted ? iconOff(t.off) : iconOn(t.on);
     btn.setAttribute('aria-pressed', String(!muted));
-    btn.setAttribute('aria-label', muted ? 'Nyalakan musik latar' : 'Matikan musik latar');
-    btn.title = muted ? 'Nyalakan musik latar' : 'Matikan musik latar';
+    btn.setAttribute('aria-label', muted ? t.turnOn : t.turnOff);
+    btn.title = muted ? t.turnOn : t.turnOff;
   }
+
+  document.addEventListener('langchange', render);
 
   function saveTime() {
     try { sessionStorage.setItem(TIME_KEY, String(audio.currentTime || 0)); } catch {}

@@ -184,13 +184,51 @@
     return Math.floor(pointerAngle / SEG_ANGLE) + 1;
   }
 
+  const lang = () => (localStorage.getItem('site-lang') === 'en' ? 'en' : 'id');
+  let lastNumber = null;
+
+  function setVerdictIdle() {
+    verdict.textContent = lang() === 'en' ? 'Not spun yet' : 'Belum diputar';
+    verdict.setAttribute('data-id', 'Belum diputar');
+    verdict.setAttribute('data-en', 'Not spun yet');
+  }
+  function setVerdictSpinning() {
+    verdict.textContent = lang() === 'en' ? 'Spinning\u2026' : 'Berputar\u2026';
+  }
+  function setVerdictNumber(n) {
+    lastNumber = n;
+    const id = `Angka ${n}`;
+    const en = `Number ${n}`;
+    verdict.textContent = lang() === 'en' ? en : id;
+    verdict.setAttribute('data-id', id);
+    verdict.setAttribute('data-en', en);
+  }
+  function setHintIdle() {
+    const id = 'Tekan tombol untuk memulai';
+    const en = 'Press the button to start';
+    hint.textContent = lang() === 'en' ? en : id;
+    hint.setAttribute('data-id', id);
+    hint.setAttribute('data-en', en);
+  }
+
+  document.addEventListener('langchange', () => {
+    if (spinning) {
+      setVerdictSpinning();
+      hint.textContent = '';
+      return;
+    }
+    if (lastNumber != null) setVerdictNumber(lastNumber);
+    else setVerdictIdle();
+    if (hint.textContent !== '') setHintIdle();
+  });
+
   const easeOutCubic = x => 1 - Math.pow(1 - x, 3);
 
   function spin() {
     if (spinning) return;
     spinning = true;
     btn.disabled = true;
-    verdict.textContent = 'Berputar\u2026';
+    setVerdictSpinning();
     hint.textContent = '';
     ensureAudio();
     primeSfx(tadaSfx);
@@ -225,7 +263,8 @@
       } else {
         current = target % 360;
         wheel.style.transform = `rotate(${current}deg)`;
-        verdict.textContent = `Angka ${segmentAt(current)}`;
+        setVerdictNumber(segmentAt(current));
+        hint.textContent = '';
         playSfx(tadaSfx, { loop: false, volume: 0.9, restart: true });
         spinning = false;
         btn.disabled = false;

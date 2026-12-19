@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Crown Chaos &mdash; Roda Keberuntungan Kerajaan</title>
+<title data-id-html="Crown Chaos &mdash; Roda Keberuntungan Kerajaan" data-en-html="Crown Chaos &mdash; Royal Wheel of Fortune">Crown Chaos &mdash; Roda Keberuntungan Kerajaan</title>
+<link rel="icon" href="images/Crown%20Chaos%20%20Logo.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
@@ -12,8 +13,14 @@
 </head>
 <body>
 
-  <nav class="floatnav solo" aria-label="Navigasi halaman">
-    <a href="pedoman.html" class="nav-pedoman">Buku Pedoman</a>
+  <nav class="floatnav solo" aria-label="Navigasi halaman" data-id-aria-label="Navigasi halaman" data-en-aria-label="Page navigation">
+    <a href="pedoman.html" class="nav-pedoman" data-id="Buku Pedoman" data-en="Guidebook">Buku Pedoman</a>
+    <span class="floatnav-sep" aria-hidden="true"></span>
+    <button type="button" class="lang-toggle" id="langToggle" aria-label="Switch to English" aria-pressed="false">
+      <span class="lang-option" data-lang="id">ID</span>
+      <span class="lang-option" data-lang="en">EN</span>
+      <span class="lang-slider" aria-hidden="true"></span>
+    </button>
   </nav>
 
   <main class="panel">
@@ -24,7 +31,7 @@
 
     <div class="hero-copy">
       <p class="rule-label">The Royal Adventure</p>
-      <p class="subtitle">Roda keberuntungan kerajaan</p>
+      <p class="subtitle" data-id="Roda keberuntungan kerajaan" data-en="The royal wheel of fortune">Roda keberuntungan kerajaan</p>
     </div>
 
     <div class="content">
@@ -39,7 +46,7 @@
           <path d="M7 5 H45 L26 58 Z" fill="url(#ptrG)" stroke="#6e4710" stroke-width="4" stroke-linejoin="round"/>
         </svg>
         <div class="rim">
-          <div class="wheel" id="wheel" role="img" aria-label="Roda berisi angka 1 sampai 10">
+          <div class="wheel" id="wheel" role="img" aria-label="Roda berisi angka 1 sampai 10" data-id-aria-label="Roda berisi angka 1 sampai 10" data-en-aria-label="Wheel with numbers 1 to 10">
             <div class="inner-disc" id="innerDisc" aria-hidden="true"></div>
             <div class="hub" aria-hidden="true"></div>
           </div>
@@ -62,29 +69,30 @@
         </div>
 
         <h2>Wheel of Crown Chaos</h2>
-        <p class="desc">Putar roda kerajaan untuk menentukan angka petualanganmu. Keberuntungan ada di tanganmu!</p>
+        <p class="desc" data-id="Putar roda kerajaan untuk menentukan angka petualanganmu. Keberuntungan ada di tanganmu!" data-en="Spin the royal wheel to decide your adventure number. Fortune is in your hands!">Putar roda kerajaan untuk menentukan angka petualanganmu. Keberuntungan ada di tanganmu!</p>
 
         <button class="spin-btn" id="spinBtn">
           <svg viewBox="0 0 100 64" aria-hidden="true"><use href="#crownS"/><path d="M10 52 L6 16 L30 34 L50 6 L70 34 L94 16 L90 52 Z" fill="currentColor" stroke="#4a2c08" stroke-width="4" stroke-linejoin="round"/></svg>
-          Putar Spinner
+          <span data-id="Putar Spinner" data-en="Spin">Putar Spinner</span>
           <svg viewBox="0 0 100 64" aria-hidden="true"><path d="M10 52 L6 16 L30 34 L50 6 L70 34 L94 16 L90 52 Z" fill="currentColor" stroke="#4a2c08" stroke-width="4" stroke-linejoin="round"/></svg>
         </button>
 
         <hr class="divider">
 
-        <p class="result-label">Angka Terpilih</p>
-        <p class="result" id="verdict" role="status" aria-live="polite">Belum diputar</p>
-        <p class="hint" id="hint">Tekan tombol untuk memulai</p>
+        <p class="result-label" data-id="Angka Terpilih" data-en="Chosen Number">Angka Terpilih</p>
+        <p class="result" id="verdict" role="status" aria-live="polite" data-id="Belum diputar" data-en="Not spun yet">Belum diputar</p>
+        <p class="hint" id="hint" data-id="Tekan tombol untuk memulai" data-en="Press the button to start">Tekan tombol untuk memulai</p>
       </aside>
     </div>
   </main>
 
-  <p class="guide-link"><a href="pedoman.html">Buku Pedoman &amp; Peraturan</a></p>
+  <p class="guide-link"><a href="pedoman.html" data-id-html="Buku Pedoman &amp; Peraturan" data-en-html="Guidebook &amp; Rules">Buku Pedoman &amp; Peraturan</a></p>
   <footer class="site-footer"><span class="diamond">&#9670;</span> CROWN CHAOS <span class="diamond">&#9670;</span></footer>
 
   <audio id="bgm" src="audio/backsound.mp3" loop preload="auto"></audio>
   <button type="button" class="bgm-toggle" id="bgmToggle" aria-pressed="true" aria-label="Matikan musik latar">Musik</button>
 
+  <script src="lang.js"></script>
   <script src="script.js"></script>
   <script src="bgm.js"></script>
   <script>
