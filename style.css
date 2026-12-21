@@ -270,8 +270,9 @@ a { color: inherit; }
   margin: 0 0 12px;
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  color: var(--ink-muted);
+  letter-spacing: 0.08em;
+  color: #b44a3a;
+  text-transform: uppercase;
 }
 .side-card h2 {
   font-family: 'Playfair Display', Georgia, serif;
