@@ -213,28 +213,29 @@ a:focus-visible { outline: 2px solid var(--gold-dark); outline-offset: 2px; }
   opacity: 0.13;
   filter: grayscale(100%) sepia(35%) contrast(0.9);
 }
-.edge-icon-castle { top: 110px; left: 2.5vw; --r: -12deg; width: 96px; height: 96px; }
-.edge-icon-sword { top: 360px; right: 3vw; --r: 18deg; width: 74px; height: 74px; }
-.edge-icon-coin { top: 700px; left: 4vw; --r: 10deg; width: 72px; height: 72px; opacity: 0.11; }
-.edge-icon-spinner { top: 980px; right: 2.5vw; --r: -14deg; width: 92px; height: 92px; }
-.edge-icon-action { top: 560px; left: 1.5vw; --r: -8deg; width: 84px; height: 120px; opacity: 0.1; }
-.edge-icon-pion { top: 220px; right: 5vw; --r: 9deg; width: 64px; height: 88px; opacity: 0.12; }
-.edge-icon-life { top: 1180px; left: 3vw; --r: 14deg; width: 78px; height: 110px; opacity: 0.1; }
-.edge-icon-token { top: 820px; right: 4.5vw; --r: -6deg; width: 72px; height: 96px; opacity: 0.11; }
-.edge-icon-battle { top: 1480px; right: 3.5vw; --r: 11deg; width: 82px; height: 118px; opacity: 0.1; }
-.edge-icon-zone { top: 1680px; left: 2vw; --r: -9deg; width: 86px; height: 122px; opacity: 0.1; }
-.edge-icon-challenge { top: 1940px; right: 2vw; --r: 7deg; width: 80px; height: 114px; opacity: 0.1; }
-.edge-icon-dice { top: 1560px; left: 5vw; --r: -16deg; width: 68px; height: 68px; opacity: 0.11; }
-.edge-icon-castle2 { top: 2100px; right: 5vw; --r: 15deg; width: 72px; height: 72px; opacity: 0.1; }
-.edge-icon-sword2 { top: 2320px; left: 2.5vw; --r: -20deg; width: 66px; height: 66px; opacity: 0.09; }
-.edge-icon-coin2 { top: 2480px; right: 2vw; --r: 12deg; width: 78px; height: 78px; opacity: 0.1; }
-.edge-icon-action2 { top: 1820px; left: 1.5vw; --r: -7deg; width: 70px; height: 70px; opacity: 0.1; }
+.edge-icon-castle { top: 8vh; left: 2.5vw; --r: -12deg; width: 96px; height: 96px; }
+.edge-icon-pion { top: 16vh; right: 5vw; --r: 9deg; width: 64px; height: 88px; opacity: 0.12; }
+.edge-icon-sword { top: 30vh; right: 2.5vw; --r: 18deg; width: 74px; height: 74px; }
+.edge-icon-action { top: 38vh; left: 1.5vw; --r: -8deg; width: 84px; height: 120px; opacity: 0.1; }
+.edge-icon-coin { top: 52vh; left: 4vw; --r: 10deg; width: 72px; height: 72px; opacity: 0.11; }
+.edge-icon-token { top: 58vh; right: 4.5vw; --r: -6deg; width: 72px; height: 96px; opacity: 0.11; }
+.edge-icon-spinner { top: 72vh; right: 2vw; --r: -14deg; width: 92px; height: 92px; }
+.edge-icon-life { top: 78vh; left: 3vw; --r: 14deg; width: 78px; height: 110px; opacity: 0.1; }
+.edge-icon-action2 { top: 12vh; left: 8vw; --r: -7deg; width: 62px; height: 62px; opacity: 0.08; }
+.edge-icon-dice { top: 86vh; left: 6vw; --r: -16deg; width: 68px; height: 68px; opacity: 0.11; }
+.edge-icon-battle { top: 44vh; right: 7vw; --r: 11deg; width: 74px; height: 106px; opacity: 0.09; }
+.edge-icon-zone { top: 90vh; right: 6vw; --r: -9deg; width: 76px; height: 108px; opacity: 0.09; }
+.edge-icon-challenge { top: 66vh; left: 7vw; --r: 7deg; width: 72px; height: 102px; opacity: 0.09; }
+.edge-icon-castle2 { top: 24vh; left: 6.5vw; --r: 15deg; width: 58px; height: 58px; opacity: 0.08; }
+.edge-icon-sword2 { top: 84vh; right: 8vw; --r: -20deg; width: 60px; height: 60px; opacity: 0.08; }
+.edge-icon-coin2 { top: 4vh; right: 10vw; --r: 12deg; width: 62px; height: 62px; opacity: 0.08; }
 .edge-icon { transform: rotate(var(--r, 0deg)); will-change: transform; }
 @media (max-width: 1200px) {
-  .edge-icon { opacity: 0.08; }
+  .edge-icon { opacity: 0.07; }
   .edge-icon-castle { left: 1vw; width: 72px; height: 72px; }
   .edge-icon-spinner { right: 1vw; width: 72px; height: 72px; }
-  .edge-icon-action, .edge-icon-life, .edge-icon-token, .edge-icon-pion, .edge-icon-battle, .edge-icon-zone, .edge-icon-challenge { width: 58px; height: 82px; }
+  .edge-icon-action, .edge-icon-life, .edge-icon-token, .edge-icon-pion, .edge-icon-battle, .edge-icon-zone, .edge-icon-challenge { width: 56px; height: 80px; }
+  .edge-icon-castle2, .edge-icon-sword2, .edge-icon-coin2, .edge-icon-action2, .edge-icon-dice { width: 48px; height: 48px; }
 }
 @media (max-width: 800px) {
   .edge-decor { display: none; }
