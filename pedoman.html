@@ -14,14 +14,18 @@
 <body>
 
 <div class="edge-decor" aria-hidden="true">
-  <img class="edge-icon edge-icon-castle" src="images/Petak_Lingkaran_9_Desain_Terpisah/05_kastil.png" alt="">
-  <img class="edge-icon edge-icon-sword" src="images/Petak_Lingkaran_9_Desain_Terpisah/04_pedang.png" alt="">
-  <img class="edge-icon edge-icon-coin" src="images/Petak_Lingkaran_9_Desain_Terpisah/06_kantong%20koin.png" alt="">
-  <img class="edge-icon edge-icon-spinner" src="images/Petak_Lingkaran_9_Desain_Terpisah/07_spinner.png" alt="">
-  <img class="edge-icon edge-icon-action" src="images/kartu action.png" alt="">
-  <img class="edge-icon edge-icon-pion" src="images/pion.png" alt="">
-  <img class="edge-icon edge-icon-life" src="images/life card.png" alt="">
-  <img class="edge-icon edge-icon-token" src="images/token%20karakter.png" alt="">
+  <img class="edge-icon edge-icon-castle" data-speed="0.06" src="images/Petak_Lingkaran_9_Desain_Terpisah/05_kastil.png" alt="">
+  <img class="edge-icon edge-icon-sword" data-speed="0.1" src="images/Petak_Lingkaran_9_Desain_Terpisah/04_pedang.png" alt="">
+  <img class="edge-icon edge-icon-coin" data-speed="0.08" src="images/Petak_Lingkaran_9_Desain_Terpisah/06_kantong%20koin.png" alt="">
+  <img class="edge-icon edge-icon-spinner" data-speed="0.12" src="images/Petak_Lingkaran_9_Desain_Terpisah/07_spinner.png" alt="">
+  <img class="edge-icon edge-icon-action" data-speed="0.05" src="images/kartu action.png" alt="">
+  <img class="edge-icon edge-icon-pion" data-speed="0.09" src="images/pion.png" alt="">
+  <img class="edge-icon edge-icon-life" data-speed="0.07" src="images/life card.png" alt="">
+  <img class="edge-icon edge-icon-token" data-speed="0.11" src="images/token%20karakter.png" alt="">
+  <img class="edge-icon edge-icon-battle" data-speed="0.08" src="images/kartu battle.png" alt="">
+  <img class="edge-icon edge-icon-zone" data-speed="0.06" src="images/kartu zone.png" alt="">
+  <img class="edge-icon edge-icon-challenge" data-speed="0.1" src="images/kartu challenge.png" alt="">
+  <img class="edge-icon edge-icon-dice" data-speed="0.07" src="images/desain koin.png" alt="">
 </div>
 
 <nav class="floatnav" aria-label="Navigasi bab" data-id-aria-label="Navigasi bab" data-en-aria-label="Section navigation">
@@ -575,6 +579,27 @@
 
     update();
 
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var edgeIcons = Array.prototype.slice.call(document.querySelectorAll('.edge-icon[data-speed]'));
+    var edgeIconData = edgeIcons.map(function (el) {
+      return { el: el, speed: parseFloat(el.getAttribute('data-speed')) || 0.06, r: getComputedStyle(el).getPropertyValue('--r').trim() || '0deg' };
+    });
+    function updateParallax() {
+      if (reduceMotion || !edgeIconData.length) return;
+      if (window.innerWidth <= 800) {
+        edgeIconData.forEach(function (item) { item.el.style.transform = ''; });
+        return;
+      }
+      var y = window.scrollY || window.pageYOffset;
+      edgeIconData.forEach(function (item) {
+        item.el.style.transform = 'translate3d(0,' + (y * item.speed * 0.35) + 'px,0) rotate(' + item.r + ')';
+      });
+    }
+    if (!reduceMotion && edgeIconData.length) {
+      updateParallax();
+      window.addEventListener('scroll', updateParallax, { passive: true });
+      window.addEventListener('resize', updateParallax);
+    }
 
   })();
   </script>

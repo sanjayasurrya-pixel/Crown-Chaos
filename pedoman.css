@@ -213,19 +213,24 @@ a:focus-visible { outline: 2px solid var(--gold-dark); outline-offset: 2px; }
   opacity: 0.13;
   filter: grayscale(100%) sepia(35%) contrast(0.9);
 }
-.edge-icon-castle { top: 110px; left: 2.5vw; transform: rotate(-12deg); width: 96px; height: 96px; }
-.edge-icon-sword { top: 360px; right: 3vw; transform: rotate(18deg); width: 74px; height: 74px; }
-.edge-icon-coin { top: 700px; left: 4vw; transform: rotate(10deg); width: 72px; height: 72px; opacity: 0.11; }
-.edge-icon-spinner { top: 980px; right: 2.5vw; transform: rotate(-14deg); width: 92px; height: 92px; }
-.edge-icon-action { top: 560px; left: 1.5vw; transform: rotate(-8deg); width: 84px; height: 120px; opacity: 0.1; }
-.edge-icon-pion { top: 220px; right: 5vw; transform: rotate(9deg); width: 64px; height: 88px; opacity: 0.12; }
-.edge-icon-life { top: 1180px; left: 3vw; transform: rotate(14deg); width: 78px; height: 110px; opacity: 0.1; }
-.edge-icon-token { top: 820px; right: 4.5vw; transform: rotate(-6deg); width: 72px; height: 96px; opacity: 0.11; }
+.edge-icon-castle { top: 110px; left: 2.5vw; --r: -12deg; width: 96px; height: 96px; }
+.edge-icon-sword { top: 360px; right: 3vw; --r: 18deg; width: 74px; height: 74px; }
+.edge-icon-coin { top: 700px; left: 4vw; --r: 10deg; width: 72px; height: 72px; opacity: 0.11; }
+.edge-icon-spinner { top: 980px; right: 2.5vw; --r: -14deg; width: 92px; height: 92px; }
+.edge-icon-action { top: 560px; left: 1.5vw; --r: -8deg; width: 84px; height: 120px; opacity: 0.1; }
+.edge-icon-pion { top: 220px; right: 5vw; --r: 9deg; width: 64px; height: 88px; opacity: 0.12; }
+.edge-icon-life { top: 1180px; left: 3vw; --r: 14deg; width: 78px; height: 110px; opacity: 0.1; }
+.edge-icon-token { top: 820px; right: 4.5vw; --r: -6deg; width: 72px; height: 96px; opacity: 0.11; }
+.edge-icon-battle { top: 1480px; right: 3.5vw; --r: 11deg; width: 82px; height: 118px; opacity: 0.1; }
+.edge-icon-zone { top: 1680px; left: 2vw; --r: -9deg; width: 86px; height: 122px; opacity: 0.1; }
+.edge-icon-challenge { top: 1940px; right: 2vw; --r: 7deg; width: 80px; height: 114px; opacity: 0.1; }
+.edge-icon-dice { top: 1560px; left: 5vw; --r: -16deg; width: 68px; height: 68px; opacity: 0.11; }
+.edge-icon { transform: rotate(var(--r, 0deg)); will-change: transform; }
 @media (max-width: 1200px) {
   .edge-icon { opacity: 0.08; }
   .edge-icon-castle { left: 1vw; width: 72px; height: 72px; }
   .edge-icon-spinner { right: 1vw; width: 72px; height: 72px; }
-  .edge-icon-action, .edge-icon-life, .edge-icon-token, .edge-icon-pion { width: 58px; height: 82px; }
+  .edge-icon-action, .edge-icon-life, .edge-icon-token, .edge-icon-pion, .edge-icon-battle, .edge-icon-zone, .edge-icon-challenge { width: 58px; height: 82px; }
 }
 @media (max-width: 800px) {
   .edge-decor { display: none; }
