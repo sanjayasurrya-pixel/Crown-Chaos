@@ -67,8 +67,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   gap: 2px;
   background: rgba(252, 248, 238, 0.97);
   border: 1px solid var(--line-strong);
-  border-radius: 10px;
-  padding: 4px;
+  border-radius: 999px;
+  padding: 5px;
   overflow: hidden;
   box-shadow: 0 1px 2px rgba(0,0,0,0.06), 0 8px 20px rgba(63,46,26,0.08);
 }
@@ -80,7 +80,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   font-size: 14px;
   font-weight: 500;
   padding: 8px 14px;
-  border-radius: 6px;
+  border-radius: 999px;
   white-space: nowrap;
   transition: color 160ms ease;
 }
@@ -97,11 +97,11 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .floatnav-scroll::-webkit-scrollbar { display: none; }
 .floatnav-fill {
   position: absolute;
-  top: 4px;
-  left: 4px;
-  height: calc(100% - 8px);
+  top: 5px;
+  left: 5px;
+  height: calc(100% - 10px);
   background: #7a4a1a;
-  border-radius: 6px;
+  border-radius: 999px;
   transition: left 180ms ease, width 180ms ease;
   pointer-events: none;
 }
@@ -133,7 +133,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   color: var(--ink);
   font: 600 12px/1 'Lora', Georgia, serif;
   padding: 2px;
-  border-radius: 6px;
+  border-radius: 999px;
   cursor: pointer;
   min-width: 84px;
   gap: 0;
@@ -147,7 +147,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   flex: 1 1 0;
   text-align: center;
   padding: 8px 8px;
-  border-radius: 4px;
+  border-radius: 999px;
   color: var(--ink-muted);
   transition: color 160ms ease;
   user-select: none;
@@ -161,7 +161,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   bottom: 2px;
   left: 2px;
   width: calc(50% - 2px);
-  border-radius: 4px;
+  border-radius: 999px;
   background: #8a5310;
   transition: transform 180ms ease;
 }
