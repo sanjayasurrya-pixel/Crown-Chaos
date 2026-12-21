@@ -113,6 +113,12 @@
     pointer-events: none;
   }
 
+  .panel-decor { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+  .panel-icon { position: absolute; object-fit: contain; opacity: 0.1; filter: sepia(40%) grayscale(30%); }
+  .panel-icon-castle { top: 28px; left: 28px; width: 72px; height: 72px; transform: rotate(-10deg); }
+  .panel-icon-sword { top: 34px; right: 34px; width: 58px; height: 58px; transform: rotate(14deg); }
+  .panel-icon-coin { bottom: 28px; left: 40px; width: 56px; height: 56px; transform: rotate(-8deg); }
+
   .crown {
     display: block;
     width: clamp(56px, 8vw, 84px);
@@ -153,6 +159,8 @@
 
   /* ============ kepala panel ============ */
   .hero-copy {
+    position: relative;
+    z-index: 1;
     width: min(640px, 100%);
     margin: 0 auto;
     text-align: center;
@@ -202,6 +210,8 @@
 
   /* ============ dua kolom ============ */
   .content {
+    position: relative;
+    z-index: 1;
     display: grid;
     grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr);
     gap: clamp(20px, 4vw, 48px);
