@@ -198,6 +198,34 @@ a:focus-visible { outline: 2px solid var(--gold-dark); outline-offset: 2px; }
   .petak:hover { transform: none; }
 }
 
+/* ---------- edge decor ---------- */
+.edge-decor {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.edge-icon {
+  position: absolute;
+  width: 88px;
+  height: 88px;
+  object-fit: contain;
+  opacity: 0.12;
+  filter: grayscale(100%) sepia(35%) contrast(0.9);
+}
+.edge-icon-castle { top: 120px; left: 24px; transform: rotate(-10deg); }
+.edge-icon-sword { top: 420px; right: 28px; transform: rotate(12deg); width: 76px; height: 76px; }
+.edge-icon-coin { top: 860px; left: 32px; transform: rotate(8deg); width: 72px; height: 72px; }
+.edge-icon-spinner { top: 1320px; right: 24px; transform: rotate(-8deg); width: 84px; height: 84px; }
+@media (max-width: 1100px) {
+  .edge-icon { opacity: 0.08; width: 64px; height: 64px; }
+  .edge-icon-sword { width: 56px; height: 56px; }
+  .edge-icon-coin { width: 56px; height: 56px; }
+}
+@media (max-width: 700px) {
+  .edge-decor { display: none; }
+}
+
 /* ---------- masthead ---------- */
 .masthead {
   position: relative;
