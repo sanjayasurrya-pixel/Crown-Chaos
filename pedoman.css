@@ -225,6 +225,10 @@ a:focus-visible { outline: 2px solid var(--gold-dark); outline-offset: 2px; }
 .edge-icon-zone { top: 1680px; left: 2vw; --r: -9deg; width: 86px; height: 122px; opacity: 0.1; }
 .edge-icon-challenge { top: 1940px; right: 2vw; --r: 7deg; width: 80px; height: 114px; opacity: 0.1; }
 .edge-icon-dice { top: 1560px; left: 5vw; --r: -16deg; width: 68px; height: 68px; opacity: 0.11; }
+.edge-icon-castle2 { top: 2100px; right: 5vw; --r: 15deg; width: 72px; height: 72px; opacity: 0.1; }
+.edge-icon-sword2 { top: 2320px; left: 2.5vw; --r: -20deg; width: 66px; height: 66px; opacity: 0.09; }
+.edge-icon-coin2 { top: 2480px; right: 2vw; --r: 12deg; width: 78px; height: 78px; opacity: 0.1; }
+.edge-icon-action2 { top: 1820px; left: 1.5vw; --r: -7deg; width: 70px; height: 70px; opacity: 0.1; }
 .edge-icon { transform: rotate(var(--r, 0deg)); will-change: transform; }
 @media (max-width: 1200px) {
   .edge-icon { opacity: 0.08; }
