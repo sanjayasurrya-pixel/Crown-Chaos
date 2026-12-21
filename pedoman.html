@@ -13,12 +13,7 @@
 </head>
 <body>
 
-<div class="parallax" aria-hidden="true">
-  <img class="parallax-item p-kastil" data-speed="0.07" src="images/Petak_Lingkaran_9_Desain_Terpisah/05_kastil.png" alt="">
-  <img class="parallax-item p-koin" data-speed="0.14" src="images/Petak_Lingkaran_9_Desain_Terpisah/06_kantong%20koin.png" alt="">
-  <img class="parallax-item p-pedang" data-speed="0.1" src="images/Petak_Lingkaran_9_Desain_Terpisah/04_pedang.png" alt="">
-  <img class="parallax-item p-spinner" data-speed="0.12" src="images/Petak_Lingkaran_9_Desain_Terpisah/07_spinner.png" alt="">
-</div>
+
 
 <nav class="floatnav" aria-label="Navigasi bab" data-id-aria-label="Navigasi bab" data-en-aria-label="Section navigation">
   <div class="floatnav-fill" id="navFill" aria-hidden="true"></div>
@@ -89,7 +84,7 @@
 
   <section id="tentang">
     <h2 data-id="Tentang permainan" data-en="About the game">Tentang permainan</h2>
-    <p data-id-html="Crown Chaos adalah permainan papan strategi dan keberuntungan bertema kerajaan dan chaos. Kamu mengelola Koin, memutar spinner, membeli rumah, dan memakai kartu di momen yang tepat &mdash; semua demi menjadi pemain dengan kekayaan tertinggi di akhir permainan." data-en-html="Crown Chaos is a strategy-and-luck board game with a royal chaos theme. You manage Coins, spin the wheel, buy houses, and play cards at the right moment &mdash; all to become the player with the highest wealth at the end of the game.">Crown Chaos adalah permainan papan strategi dan keberuntungan bertema kerajaan dan chaos. Kamu mengelola Koin, memutar spinner, membeli rumah, dan memakai kartu di momen yang tepat &mdash; semua demi menjadi pemain dengan kekayaan tertinggi di akhir permainan.</p>
+    <p data-id-html="Crown Chaos adalah permainan papan strategi dan keberuntungan bertema kerajaan dan chaos. Kamu mengelola Koin, memutar spinner, membeli rumah, dan memakai kartu di momen yang tepat. Semua demi menjadi pemain dengan kekayaan tertinggi di akhir permainan." data-en-html="Crown Chaos is a strategy-and-luck board game with a royal chaos theme. You manage Coins, spin the wheel, buy houses, and play cards at the right moment. All to become the player with the highest wealth at the end of the game.">Crown Chaos adalah permainan papan strategi dan keberuntungan bertema kerajaan dan chaos. Kamu mengelola Koin, memutar spinner, membeli rumah, dan memakai kartu di momen yang tepat. Semua demi menjadi pemain dengan kekayaan tertinggi di akhir permainan.</p>
     <blockquote data-id="Setiap petak adalah cerita. Setiap putaran spinner adalah takdir." data-en="Every tile is a story. Every spin is fate.">Setiap petak adalah cerita. Setiap putaran spinner adalah takdir.</blockquote>
     <h3 data-id="Komponen di dalam kotak" data-en="What's in the box">Komponen di dalam kotak</h3>
     <div class="komponen-box-grid">
@@ -331,9 +326,7 @@
 
   <script src="lang.js"></script>
   <script src="bgm.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
   <script>
   (function () {
     var nav = document.querySelector('.floatnav');
@@ -573,58 +566,7 @@
 
     update();
 
-    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!reduceMotion && window.gsap && window.ScrollTrigger) {
-      gsap.registerPlugin(ScrollTrigger);
-      var mm = gsap.matchMedia();
 
-      mm.add('(min-width: 801px)', function () {
-        var lenis = window.Lenis ? new Lenis({ duration: 1.05, smoothWheel: true }) : null;
-        var ticker;
-        if (lenis) {
-          window.__lenis = lenis;
-          lenis.on('scroll', ScrollTrigger.update);
-          lenis.on('scroll', update);
-          ticker = function (time) { lenis.raf(time * 1000); };
-          gsap.ticker.add(ticker);
-          gsap.ticker.lagSmoothing(0);
-        }
-
-        gsap.utils.toArray('.parallax-item').forEach(function (el) {
-          var speed = parseFloat(el.getAttribute('data-speed')) || 0.1;
-          gsap.to(el, {
-            y: function () { return window.innerHeight * speed * 1.8; },
-            ease: 'none',
-            scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: true }
-          });
-        });
-
-        return function () {
-          if (lenis) {
-            lenis.off('scroll', update);
-            gsap.ticker.remove(ticker);
-            lenis.destroy();
-            if (window.__lenis === lenis) window.__lenis = null;
-          }
-        };
-      });
-
-      mm.add('(max-width: 800px)', function () {
-        gsap.set('.parallax-item', { clearProps: 'transform' });
-      });
-
-      gsap.from('.masthead .crown, .masthead h1, .masthead .edition, .factline, .back-link, .search-wrap', {
-        y: 24, opacity: 0, duration: 0.8, ease: 'power2.out', stagger: 0.08, clearProps: 'transform'
-      });
-
-      gsap.utils.toArray('.book > section').forEach(function (section) {
-        var items = section.querySelectorAll('h2, h3, p, .petak, .setup-item, .setup-steps > li, table, blockquote, .contoh');
-        gsap.from(items, {
-          y: 28, opacity: 0, duration: 0.7, ease: 'power2.out', stagger: 0.04, clearProps: 'transform',
-          scrollTrigger: { trigger: section, start: 'top 82%', once: true }
-        });
-      });
-    }
   })();
   </script>
 
