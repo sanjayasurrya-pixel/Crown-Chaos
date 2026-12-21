@@ -21,6 +21,29 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { overflow-x: hidden; }
 
+  /* Edge decor */
+  .edge-decor {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .edge-icon {
+    position: absolute;
+    object-fit: contain;
+    opacity: 0.14;
+    filter: brightness(1.1) sepia(20%);
+    transform: rotate(var(--r, 0deg));
+    will-change: transform;
+  }
+  .edge-icon-castle { top: 10vh; left: 3vw; --r: -12deg; width: 92px; height: 92px; }
+  .edge-icon-sword { top: 62vh; right: 3vw; --r: 16deg; width: 76px; height: 76px; }
+  .edge-icon-coin { top: 74vh; left: 6vw; --r: 10deg; width: 72px; height: 72px; opacity: 0.12; }
+  .edge-icon-action { top: 22vh; right: 5vw; --r: -8deg; width: 78px; height: 110px; opacity: 0.1; }
+  .edge-icon-life { top: 78vh; right: 8vw; --r: 12deg; width: 72px; height: 100px; opacity: 0.1; }
+  .edge-icon-pion { top: 42vh; left: 5vw; --r: -6deg; width: 60px; height: 84px; opacity: 0.11; }
+  @media (max-width: 900px) { .edge-decor { display: none; } }
+
   .bgm-toggle {
     position: fixed;
     right: 14px;

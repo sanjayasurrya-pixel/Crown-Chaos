@@ -14,6 +14,15 @@
 </head>
 <body>
 
+  <div class="edge-decor" aria-hidden="true">
+    <img class="edge-icon edge-icon-castle" data-speed="0.03" src="images/Petak_Lingkaran_9_Desain_Terpisah/05_kastil.png" alt="">
+    <img class="edge-icon edge-icon-sword" data-speed="0.05" src="images/Petak_Lingkaran_9_Desain_Terpisah/04_pedang.png" alt="">
+    <img class="edge-icon edge-icon-coin" data-speed="0.04" src="images/Petak_Lingkaran_9_Desain_Terpisah/06_kantong%20koin.png" alt="">
+    <img class="edge-icon edge-icon-action" data-speed="0.04" src="images/kartu action.png" alt="">
+    <img class="edge-icon edge-icon-life" data-speed="0.03" src="images/life card.png" alt="">
+    <img class="edge-icon edge-icon-pion" data-speed="0.05" src="images/pion.png" alt="">
+  </div>
+
   <nav class="floatnav solo" aria-label="Navigasi halaman" data-id-aria-label="Navigasi halaman" data-en-aria-label="Page navigation">
     <a href="pedoman.html" class="nav-pedoman" data-id="Buku Pedoman" data-en="Guidebook">Buku Pedoman</a>
     <span class="floatnav-sep" aria-hidden="true"></span>
@@ -190,6 +199,30 @@
       if (document.hidden) { cancelAnimationFrame(raf); }
       else { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); }
     });
+  })();
+  </script>
+  <script>
+  (function () {
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var icons = Array.prototype.slice.call(document.querySelectorAll('.edge-icon[data-speed]'));
+    var data = icons.map(function (el) {
+      return { el: el, speed: parseFloat(el.getAttribute('data-speed')) || 0.04, r: getComputedStyle(el).getPropertyValue('--r').trim() || '0deg' };
+    });
+    function update() {
+      if (reduceMotion || !data.length || window.innerWidth <= 900) {
+        data.forEach(function (item) { item.el.style.transform = ''; });
+        return;
+      }
+      var y = window.scrollY || window.pageYOffset;
+      data.forEach(function (item) {
+        item.el.style.transform = 'translate3d(0,' + (y * item.speed * 0.35) + 'px,0) rotate(' + item.r + ')';
+      });
+    }
+    if (!reduceMotion && data.length) {
+      update();
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+    }
   })();
   </script>
 </body>
