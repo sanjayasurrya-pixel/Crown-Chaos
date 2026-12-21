@@ -1,0 +1,10 @@
+1. Keluarkan semua komponen dari kotak
+2. Letakkan papan permainan di tengah area
+3. Letakkan pion karakter di slot pion pojok kiri bawah di papan permainan
+4. Letakkan slot kartu di sebalah kanan papan permainan
+5. Letakkan slot koin di sebelah kiri papan permainan
+6. Susun kartu action , kartu challenge, kartu zone, kartu battle pada slot kartu yang telah disediakan dan sesuaikan penempatan nya dengan teks yang ada di slot
+7. Letakkan seluruh persedian koin di slot koin yang telah disediakan
+8. Setiap pemain mengambil modal awal 100 koin (50 x1, 20x1, 10 x2, 5 x1, 2 x2, 1 x1)
+9. Setiap pemain mengambil kartu mana dan token karakter sesuai dengan warna pion masing masing
+10. pemeriksaan akhir untuk memeriksa
