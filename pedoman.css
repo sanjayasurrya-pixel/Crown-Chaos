@@ -44,9 +44,14 @@ body {
   font-size: 17px;
   line-height: 1.7;
   color: var(--ink);
-  background:
-    repeating-linear-gradient(0deg, transparent 0 35px, rgba(138, 92, 20, .035) 35px 36px),
-    radial-gradient(ellipse 120% 80% at 50% 0%, var(--card), var(--cream) 55%, var(--cream-deep));
+  background-color: var(--cream);
+  background-image:
+    linear-gradient(90deg, #c9a13f 0 50%, #b3382c 50% 100%),
+    repeating-linear-gradient(0deg, transparent 0 35px, rgba(138, 92, 20, .03) 35px 36px),
+    linear-gradient(180deg, var(--card), var(--cream) 40%, var(--cream-deep));
+  background-size: 100% 4px, 100% 100%, 100% 100%;
+  background-position: top left, top left, top left;
+  background-repeat: no-repeat;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -410,6 +415,16 @@ h3 {
   font-weight: 700;
   font-size: 1.2rem;
   margin: 30px 0 10px;
+  color: #5a3f18;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+h3::after {
+  content: "";
+  height: 1px;
+  background: rgba(138, 92, 20, 0.2);
+  flex: 1;
 }
 section > article > h3:first-child { margin-top: 0; }
 article + article { margin-top: 30px; }
@@ -782,19 +797,27 @@ tbody tr:nth-child(even) { background: rgba(217, 169, 74, .07); }
 
 /* ---------- penutup ---------- */
 .closing {
-  margin-top: 30px;
-  text-align: center;
+  margin-top: 36px;
   font-family: 'Playfair Display', serif;
   font-weight: 700;
-  font-size: 1.3rem;
-  color: var(--gold-dark);
+  font-size: 1.35rem;
+  color: var(--ink);
+}
+.closing::before {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 3px;
+  margin-bottom: 14px;
+  background: linear-gradient(90deg, #c9a13f 0 50%, #b3382c 50% 100%);
+  border-radius: 2px;
 }
 .colophon {
   position: relative;
   z-index: 1;
   width: min(760px, 100%);
   text-align: center;
-  border-top: 3px double var(--gold);
+  border-top: 1px solid var(--line);
   margin-top: 30px;
   padding-top: 22px;
   color: var(--ink-soft);
@@ -819,8 +842,6 @@ tbody tr:nth-child(even) { background: rgba(217, 169, 74, .07); }
   .petak { padding: 16px; }
   h2 { margin-bottom: 12px; }
   .book section { padding: 30px 0 36px; }
-  .parallax-item { opacity: .07; }
-  .p-pedang { display: none; }
 }
 
 /* tabel tetap terbaca di layar sempit */
@@ -851,6 +872,5 @@ tbody tr:nth-child(even) { background: rgba(217, 169, 74, .07); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .parallax { display: none; }
 }
 
