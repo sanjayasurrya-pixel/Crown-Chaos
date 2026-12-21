@@ -30,7 +30,7 @@
 
     <div class="hero-copy">
       <p class="rule-label">The royal adventure</p>
-      <p class="subtitle" data-id="Roda keberuntungan kerajaan untuk permainan papan Crown Chaos." data-en="The royal wheel of fortune for the Crown Chaos board game.">Roda keberuntungan kerajaan untuk permainan papan Crown Chaos.</p>
+      <p class="subtitle" data-id="Roda keberuntungan kerajaan" data-en="The royal wheel of fortune">Roda keberuntungan kerajaan</p>
     </div>
 
     <div class="content">
@@ -53,7 +53,12 @@
       </div>
 
       <aside class="side-card">
-        <p class="card-kicker" data-id="Giliranmu" data-en="Your turn">Giliranmu</p>
+        <div class="rook-row" aria-hidden="true">
+          <svg class="rook" viewBox="0 0 40 44" fill="currentColor">
+            <path d="M8 4 h5 v5 h4 V4 h6 v5 h4 V4 h5 v10 l-4 4 v18 h4 v4 H8 v-4 h4 V18 l-4 -4 Z"/>
+          </svg>
+        </div>
+
         <h2>Wheel of Crown Chaos</h2>
         <p class="desc" data-id="Putar roda untuk menentukan angka langkahmu." data-en="Spin the wheel to decide your move.">Putar roda untuk menentukan angka langkahmu.</p>
 
@@ -63,9 +68,7 @@
 
         <div class="result-block">
           <p class="result-label" data-id="Angka terpilih" data-en="Your number">Angka terpilih</p>
-          <div class="result-display">
-            <p class="result" id="verdict" role="status" aria-live="polite" data-id="Belum diputar" data-en="Not spun yet">Belum diputar</p>
-          </div>
+          <p class="result" id="verdict" role="status" aria-live="polite" data-id="Belum diputar" data-en="Not spun yet">Belum diputar</p>
           <p class="hint" id="hint" data-id="Tekan tombol untuk memulai" data-en="Press the button to start">Tekan tombol untuk memulai</p>
         </div>
       </aside>
